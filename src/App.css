@@ -1,0 +1,7 @@
+.app-container {
+  min-height: 100vh;
+}
+
+.main-content {
+  margin-top: var(--topbar-height); /* 给固定的 Topbar 留出空间 */
+}

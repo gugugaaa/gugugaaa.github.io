@@ -1,0 +1,22 @@
+.home-container {
+  display: flex;
+  min-height: calc(100vh - var(--topbar-height));
+}
+
+.home-content {
+  flex: 1;
+  padding: 40px;
+  background-color: var(--bg-color);
+  margin-left: var(--sidebar-width);
+}
+
+@media (max-width: 768px) {
+  .home-container {
+    flex-direction: column;
+  }
+
+  .home-content {
+    margin-left: 0;
+    padding: 20px;
+  }
+}

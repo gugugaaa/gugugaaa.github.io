@@ -27,6 +27,14 @@ function Topbar() {
               博客
             </NavLink>
           </li>
+          <li>
+            <NavLink 
+              to="/gallery" 
+              className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
+            >
+              照片墙
+            </NavLink>
+          </li>
         </ul>
       </nav>
     </header>

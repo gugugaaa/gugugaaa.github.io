@@ -6,8 +6,9 @@ function Sidebar({ children }) {
     <aside className="sidebar">
       <div className="sidebar-profile">
         <div className="sidebar-avatar">
-          {/* 占位图 */}
-          <div className="avatar-placeholder">照片</div>
+          <div className="sidebar-avatar">
+            <img src="https://i.ibb.co/3yB8gMYr/image.jpg" alt="头像" className="avatar-placeholder" />
+          </div>
         </div>
         <h1 className="sidebar-name">熊立言</h1>
         <p className="sidebar-subtitle">2005.01</p>

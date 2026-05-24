@@ -23,7 +23,7 @@ function Blog() {
       <div className="home-container">
         <Sidebar />
         <div className="home-content">
-          <div className="blog-container" style={{ margin: 0, padding: 0 }}>
+          <div className="blog-container">
             <h1 className="blog-title">全部文章</h1>
             <p className="blog-desc">加载中...</p>
           </div>
@@ -56,7 +56,7 @@ function Blog() {
       </Sidebar>
       
       <div className="home-content">
-        <div className="blog-container" style={{ margin: 0, padding: 0, maxWidth: '100%' }}>
+        <div className="blog-container">
           <h1 className="blog-title">全部文章</h1>
           <div className="posts-list">
             {dateNavItems.map(dateStr => (

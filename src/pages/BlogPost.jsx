@@ -21,7 +21,8 @@ function BlogPost() {
         const headings = [];
         const lines = fetchedPost.content.split('\n');
         lines.forEach(line => {
-          const match = line.match(/^(#{1,3})\s+(.+)$/);
+          const trimmedLine = line.trim();
+          const match = trimmedLine.match(/^(#{1,6})\s+(.+)$/);
           if (match) {
             headings.push({
               level: match[1].length,
@@ -43,7 +44,7 @@ function BlogPost() {
       <div className="home-container">
         <Sidebar />
         <div className="home-content">
-          <div className="blog-post-container" style={{ margin: 0, padding: 0 }}>
+          <div className="blog-post-container">
             <div className="blog-post-content">加载中...</div>
           </div>
         </div>
@@ -56,7 +57,7 @@ function BlogPost() {
       <div className="home-container">
         <Sidebar />
         <div className="home-content">
-          <div className="blog-post-container" style={{ margin: 0, padding: 0 }}>
+          <div className="blog-post-container">
             <div className="blog-post-content">未找到文章。</div>
             <Link to="/blog" className="back-link">返回博客列表</Link>
           </div>
@@ -65,18 +66,42 @@ function BlogPost() {
     );
   }
 
+  const getText = (children) => {
+    let text = '';
+    React.Children.forEach(children, child => {
+      if (typeof child === 'string') {
+        text += child;
+      } else if (child && child.props && child.props.children) {
+        text += getText(child.props.children);
+      }
+    });
+    return text;
+  };
+
   const components = {
     h1: ({node, children, ...props}) => {
-      const id = children?.toString().toLowerCase().replace(/\s+/g, '-') || '';
+      const id = getText(children).toLowerCase().replace(/\s+/g, '-') || '';
       return <h1 id={id} {...props}>{children}</h1>;
     },
     h2: ({node, children, ...props}) => {
-      const id = children?.toString().toLowerCase().replace(/\s+/g, '-') || '';
+      const id = getText(children).toLowerCase().replace(/\s+/g, '-') || '';
       return <h2 id={id} {...props}>{children}</h2>;
     },
     h3: ({node, children, ...props}) => {
-      const id = children?.toString().toLowerCase().replace(/\s+/g, '-') || '';
+      const id = getText(children).toLowerCase().replace(/\s+/g, '-') || '';
       return <h3 id={id} {...props}>{children}</h3>;
+    },
+    h4: ({node, children, ...props}) => {
+      const id = getText(children).toLowerCase().replace(/\s+/g, '-') || '';
+      return <h4 id={id} {...props}>{children}</h4>;
+    },
+    h5: ({node, children, ...props}) => {
+      const id = getText(children).toLowerCase().replace(/\s+/g, '-') || '';
+      return <h5 id={id} {...props}>{children}</h5>;
+    },
+    h6: ({node, children, ...props}) => {
+      const id = getText(children).toLowerCase().replace(/\s+/g, '-') || '';
+      return <h6 id={id} {...props}>{children}</h6>;
     }
   };
 
@@ -95,8 +120,8 @@ function BlogPost() {
       </Sidebar>
       
       <div className="home-content">
-        <div className="blog-post-container" style={{ margin: 0, padding: 0, maxWidth: '100%' }}>
-          <div className="blog-post-content" style={{ padding: '20px' }}>
+        <div className="blog-post-container">
+          <div className="blog-post-content">
             <Link to="/blog" className="back-link">← 返回列表</Link>
             <h1 className="post-title">{post.title}</h1>
             {post.date && (

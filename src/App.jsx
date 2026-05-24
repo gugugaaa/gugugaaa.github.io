@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 import Topbar from './components/Topbar';
 import Home from './pages/Home';
@@ -8,6 +8,27 @@ import Gallery from './pages/Gallery';
 import './App.css';
 
 function App() {
+  // 全局拦截锚点链接，解决 HashRouter 与普通 #id 跳转的冲突
+  useEffect(() => {
+    const handleAnchorClick = (e) => {
+      const target = e.target.closest('a');
+      if (target) {
+        const href = target.getAttribute('href');
+        // 匹配类似于 "#education" 的链接，排除 HashRouter 的路由链接如 "#/blog"
+        if (href && href.startsWith('#') && !href.startsWith('#/')) {
+          const id = href.substring(1);
+          const element = document.getElementById(id);
+          if (element) {
+            e.preventDefault();
+            element.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      }
+    };
+    document.addEventListener('click', handleAnchorClick);
+    return () => document.removeEventListener('click', handleAnchorClick);
+  }, []);
+
   return (
     <Router>
       <div className="app-container">

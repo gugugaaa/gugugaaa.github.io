@@ -29,7 +29,7 @@ function Sidebar({ children }) {
       
       <div className="sidebar-contact">
         <a href="mailto:xly.broadly551@passinbox.com">Email</a>
-        <a href="https://gugugaaa.github.io/" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://github.com/gugugaaa" target="_blank" rel="noreferrer">GitHub</a>
       </div>
     </aside>
   );

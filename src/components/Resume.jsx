@@ -103,10 +103,10 @@ function Resume() {
             <div className="award-grid">
               <div>安徽省大学生数学建模竞赛 <strong>一等奖</strong> (2025.05)</div>
               <div>安徽省大学生节能减排竞赛 <strong>一等奖</strong> (2025.06)</div>
+              <div>安徽省大数据与人工智能竞赛 <strong>二等奖</strong> (2026.05)</div>
               <div>安徽省大学生电子设计大赛 <strong>三等奖</strong> (2025.07)</div>
               <div>安徽省工程实践与创新能力大赛 <strong>三等奖</strong> (2025.08)</div>
               <div>安徽省大学生计算机博弈大赛 <strong>三等奖</strong> (2025.10)</div>
-              <div>安徽省大数据与人工智能应用竞赛 <strong>三等奖</strong> (2025.11)</div>
               <div>安徽省高校物联网应用创新大赛 <strong>三等奖</strong> (2025.11)</div>
               <div>安徽省大学生化学实验创新设计竞赛 <strong>三等奖</strong> (2025.04)</div>
             </div>

@@ -16,7 +16,30 @@ export const galleryData = {
     { url: 'https://i.ibb.co/cXsgtrnM/image.jpg', title: '合肥工业大学 三等奖学金' }
   ],
   projects: [
-    { url: 'https://i.ibb.co/pjWFhKVM/image.png', title: '创客空间' }
+    { url: 'https://i.ibb.co/pjWFhKVM/image.png', title: '创客空间' },
+    { url: 'https://i.ibb.co/7tDYLybm/0.jpg', title: '化学手势录数据集现场' },
+    { url: 'https://i.ibb.co/39VFFnsJ/7.jpg', title: '工创赛垃圾桶实拍' },
+    { url: 'https://i.ibb.co/tPhJGBL2/8-2.jpg', title: '工创赛垃圾桶实拍2' },
+    { url: 'https://i.ibb.co/v6tj1BQk/9.jpg', title: '工创赛调试中' },
+    { url: 'https://i.ibb.co/JjTN1C04/0.jpg', title: '实验室项目答辩' },
+
+
+
+
+
   ],
-  daily: []
+  daily: [
+    { url: 'https://i.ibb.co/Qv0LWy8z/1.jpg', title: '去北师大宣城中学宣讲' },
+    { url: 'https://i.ibb.co/675Zj1H2/2.png', title: '大英赛' },
+    { url: 'https://i.ibb.co/Kx9xybH2/6.jpg', title: '工创赛合影' },
+    { url: 'https://i.ibb.co/kVz88M5h/11.jpg', title: '电赛合影' },
+    { url: 'https://i.ibb.co/pr2sMpmD/12.jpg', title: '电赛实验室' },
+    { url: 'https://i.ibb.co/nqr6tXnN/13-UI.jpg', title: '电赛的UI' },
+    { url: 'https://i.ibb.co/wFtKpfyC/14.png', title: '计算机博弈赛现场' },
+    { url: 'https://i.ibb.co/7JcJ2rJT/10.jpg', title: '智能车' },
+    { url: 'https://i.ibb.co/JwLq4MwS/3.jpg', title: '实验室参观接待' },
+    { url: 'https://i.ibb.co/gLGmH76z/4.png', title: '实验室招新宣传' },
+    { url: 'https://i.ibb.co/CKp8pt7j/5.jpg', title: '实验室招新监考' },
+    { url: 'https://i.ibb.co/cKhbC2Nd/0.jpg', title: '数学建模合影' },
+  ]
 };

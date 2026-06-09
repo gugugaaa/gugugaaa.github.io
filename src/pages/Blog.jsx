@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getPosts } from '../utils/posts';
-import Sidebar from '../components/Sidebar';
-import '../pages/Home.css';
+import Layout from '../components/Layout';
 import './Blog.css';
 
 function Blog() {
@@ -20,15 +19,12 @@ function Blog() {
 
   if (loading) {
     return (
-      <div className="home-container">
-        <Sidebar />
-        <div className="home-content">
-          <div className="blog-container">
-            <h1 className="blog-title">全部文章</h1>
-            <p className="blog-desc">加载中...</p>
-          </div>
+      <Layout>
+        <div className="blog-container">
+          <h1 className="blog-title">全部文章</h1>
+          <p className="blog-desc">加载中...</p>
         </div>
-      </div>
+      </Layout>
     );
   }
 
@@ -43,22 +39,21 @@ function Blog() {
 
   const dateNavItems = Object.keys(postsByDate);
 
+  const sidebarContent = (
+    <nav className="sidebar-nav">
+      <ul>
+        {dateNavItems.map(date => (
+          <li key={date}><a href={`#date-${date}`}>{date}</a></li>
+        ))}
+      </ul>
+    </nav>
+  );
+
   return (
-    <div className="home-container">
-      <Sidebar>
-        <nav className="sidebar-nav">
-          <ul>
-            {dateNavItems.map(date => (
-              <li key={date}><a href={`#date-${date}`}>{date}</a></li>
-            ))}
-          </ul>
-        </nav>
-      </Sidebar>
-      
-      <div className="home-content">
-        <div className="blog-container">
-          <h1 className="blog-title">全部文章</h1>
-          <div className="posts-list">
+    <Layout sidebarContent={sidebarContent}>
+      <div className="blog-container">
+        <h1 className="blog-title">全部文章</h1>
+        <div className="posts-list">
             {dateNavItems.map(dateStr => (
               <div key={dateStr} id={`date-${dateStr}`} className="date-group" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                 {postsByDate[dateStr].map(post => (
@@ -84,8 +79,7 @@ function Blog() {
             ))}
           </div>
         </div>
-      </div>
-    </div>
+    </Layout>
   );
 }
 

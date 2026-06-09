@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import Sidebar from '../components/Sidebar';
 import { galleryData } from '../utils/galleryData';
-import '../pages/Home.css';
+import Layout from '../components/Layout';
 import './Gallery.css';
 
 function Gallery() {
@@ -74,24 +73,22 @@ function Gallery() {
     );
   };
 
+  const sidebarContent = (
+    <nav className="sidebar-nav">
+      <ul>
+        <li><a href="#awards">获奖</a></li>
+        <li><a href="#projects">项目</a></li>
+        <li><a href="#daily">日常</a></li>
+      </ul>
+    </nav>
+  );
+
   return (
-    <div className="home-container">
-      <Sidebar>
-        <nav className="sidebar-nav">
-          <ul>
-            <li><a href="#awards">获奖</a></li>
-            <li><a href="#projects">项目</a></li>
-            <li><a href="#daily">日常</a></li>
-          </ul>
-        </nav>
-      </Sidebar>
-      
-      <div className="home-content">
-        <div className="gallery-container">
-          {renderSection('awards', '获奖', galleryData.awards)}
-          {renderSection('projects', '项目', galleryData.projects)}
-          {renderSection('daily', '日常', galleryData.daily)}
-        </div>
+    <Layout sidebarContent={sidebarContent}>
+      <div className="gallery-container">
+        {renderSection('awards', '获奖', galleryData.awards)}
+        {renderSection('projects', '项目', galleryData.projects)}
+        {renderSection('daily', '日常', galleryData.daily)}
       </div>
 
       {/* Lightbox */}
@@ -107,7 +104,7 @@ function Gallery() {
           </>
         )}
       </div>
-    </div>
+    </Layout>
   );
 }
 

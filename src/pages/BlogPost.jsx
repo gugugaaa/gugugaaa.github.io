@@ -3,8 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkBreaks from 'remark-breaks';
 import { getPost } from '../utils/posts';
-import Sidebar from '../components/Sidebar';
-import '../pages/Home.css';
+import Layout from '../components/Layout';
 import './BlogPost.css';
 
 function BlogPost() {
@@ -41,28 +40,22 @@ function BlogPost() {
 
   if (loading) {
     return (
-      <div className="home-container">
-        <Sidebar />
-        <div className="home-content">
-          <div className="blog-post-container">
-            <div className="blog-post-content">加载中...</div>
-          </div>
+      <Layout>
+        <div className="blog-post-container">
+          <div className="blog-post-content">加载中...</div>
         </div>
-      </div>
+      </Layout>
     );
   }
 
   if (!post) {
     return (
-      <div className="home-container">
-        <Sidebar />
-        <div className="home-content">
-          <div className="blog-post-container">
-            <div className="blog-post-content">未找到文章。</div>
-            <Link to="/blog" className="back-link">返回博客列表</Link>
-          </div>
+      <Layout>
+        <div className="blog-post-container">
+          <div className="blog-post-content">未找到文章。</div>
+          <Link to="/blog" className="back-link">返回博客列表</Link>
         </div>
-      </div>
+      </Layout>
     );
   }
 
@@ -105,23 +98,22 @@ function BlogPost() {
     }
   };
 
+  const sidebarContent = (
+    <nav className="sidebar-nav">
+      <ul style={{ paddingLeft: 0, listStyle: 'none' }}>
+        {toc.map((heading, i) => (
+          <li key={i} style={{ paddingLeft: `${(heading.level - 1) * 15}px`, marginBottom: '8px' }}>
+            <a href={`#${heading.id}`} style={{ fontSize: '0.95rem', color: 'var(--text-color)' }}>{heading.text}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+
   return (
-    <div className="home-container">
-      <Sidebar>
-        <nav className="sidebar-nav">
-          <ul style={{ paddingLeft: 0, listStyle: 'none' }}>
-            {toc.map((heading, i) => (
-              <li key={i} style={{ paddingLeft: `${(heading.level - 1) * 15}px`, marginBottom: '8px' }}>
-                <a href={`#${heading.id}`} style={{ fontSize: '0.95rem', color: 'var(--text-color)' }}>{heading.text}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </Sidebar>
-      
-      <div className="home-content">
-        <div className="blog-post-container">
-          <div className="blog-post-content">
+    <Layout sidebarContent={sidebarContent}>
+      <div className="blog-post-container">
+        <div className="blog-post-content">
             <Link to="/blog" className="back-link">← 返回列表</Link>
             <h1 className="post-title">{post.title}</h1>
             {post.date && (
@@ -149,8 +141,7 @@ function BlogPost() {
             </div>
           </div>
         </div>
-      </div>
-    </div>
+    </Layout>
   );
 }
 

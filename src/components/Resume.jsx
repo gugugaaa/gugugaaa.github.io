@@ -28,7 +28,8 @@ function Resume() {
           <div className="row">
             <div className="row-main">
               <strong>合肥工业大学（双一流、211）</strong> (2023.09 -- 2027.06)<br/>
-              计算机与信息学院 / 智能科学与技术 / 本科在读
+              计算机与信息学院 / 智能科学与技术 / 本科在读 (2024.09 -- 2027.06)<br/>
+              机械工程学院 / 机械工程 / 大一 (2023.09 -- 2024.06)
             </div>
           </div>
           <p className="details">
@@ -49,8 +50,8 @@ function Resume() {
             </div>
           </div>
           <ul className="list">
-            <li>长期参与机器人视觉和电控开发，和机械、材料等跨专业同学合作</li>
-            <li>实验室骨干，承担新生招募与培训，主讲 OpenCV 课程；负责财务报销</li>
+            <li>参与机器人视觉和电控开发，和机械、电气等跨专业同学合作</li>
+            <li>实验室骨干，承担新生培训（60人）与招募（10人），主讲 OpenCV 课程</li>
             <li>“材料科学科研自动化计划”入驻工大学子创客空间 (2025.06)</li>
           </ul>
         </div>
@@ -61,20 +62,44 @@ function Resume() {
         <h2 className="section-title">项目经历</h2>
         <div className="section-content">
           <div className="project-item">
-            <h3 className="project-name">智能体工作流框架</h3>
-            <p className="project-tags">教育，自动化</p>
+            <div className="project-header">
+              <h3 className="project-name">穿梭课堂——多Agent协同智慧教育AI系统</h3>
+              <span className="project-date">2025.05 - 2026.05</span>
+            </div>
+            <p className="project-desc">基于Go语言并发与Qwen2.5微调的智慧教育工作流框架，实现真人行为模拟与大小模型协同。</p>
+            <div className="project-tags">
+              <span>Agent</span><span>工作流</span><span>LLM微调</span><span>并发控制</span>
+            </div>
           </div>
           <div className="project-item">
-            <h3 className="project-name">化学实验操作打分</h3>
-            <p className="project-tags">手势，关键点，专利</p>
+            <div className="project-header">
+              <h3 className="project-name">化学实验操作自动化打分系统</h3>
+              <span className="project-date">2024.11 - 2025.05</span>
+            </div>
+            <p className="project-desc">针对透明仪器特化的二阶段检测与关键点识别，结合LSTM动作分类与XGBoost实现实时自动化评分，已部署于RK3588。</p>
+            <div className="project-tags">
+              <span>关键点识别</span><span>LSTM</span><span>XGBoost</span><span>端侧部署</span>
+            </div>
           </div>
           <div className="project-item">
-            <h3 className="project-name">高压电塔机械缺陷检测</h3>
-            <p className="project-tags">异常，深度，无人机，专利</p>
+            <div className="project-header">
+              <h3 className="project-name">智能生活垃圾分类垃圾桶</h3>
+              <span className="project-date">2024.07 - 2025.04</span>
+            </div>
+            <p className="project-desc">自建数据集训练超轻量YOLO模型，结合树莓派与Arduino实现舵机控制与倾倒机械结构的自动垃圾分类。</p>
+            <div className="project-tags">
+              <span>YOLO轻量化</span><span>树莓派</span><span>Arduino</span><span>机械建模</span>
+            </div>
           </div>
           <div className="project-item">
-            <h3 className="project-name">生活垃圾分类</h3>
-            <p className="project-tags">yolo，数据，管道，硬件</p>
+            <div className="project-header">
+              <h3 className="project-name">基于RGB与深度图像融合的电塔机械缺陷检测系统</h3>
+              <span className="project-date">2025.07 - 2026.04</span>
+            </div>
+            <p className="project-desc">融合RGB与MiDaS深度特征，合成像素级缺陷数据集，实现高压电塔机械缺陷的精准识别与定位。</p>
+            <div className="project-tags">
+              <span>特征融合</span><span>数据合成</span><span>缺陷检测</span><span>专利发明</span>
+            </div>
           </div>
         </div>
       </section>
@@ -86,16 +111,16 @@ function Resume() {
           <div className="subsection">
             <h3>学术专利</h3>
             <div className="row">
-              <div className="row-main">发明专利：《基于RGB与深度图像融合的电塔机械缺陷检测方法》（实质审查阶段，第三发明人） (2025.11 申请)</div>
+              <div className="row-main">发明专利：《基于RGB与深度图像融合的电塔机械缺陷检测方法》（已授权，第三发明人） (2025.11 申请)</div>
             </div>
           </div>
 
           <div className="subsection">
             <h3>国家级荣誉</h3>
-            <ul className="award-list">
-              <li>全国大学生英语竞赛 <strong>一等奖</strong> (2024.05)</li>
-              <li>全国高校计算机能力挑战赛人工智能赛道 <strong>二等奖</strong> (2025.10)</li>
-            </ul>
+            <div className="award-grid">
+              <div>全国大学生英语竞赛 <strong>一等奖</strong> (2024.05)</div>
+              <div>全国高校计算机能力挑战赛人工智能赛道 <strong>二等奖</strong> (2025.10)</div>
+            </div>
           </div>
 
           <div className="subsection">
@@ -108,7 +133,6 @@ function Resume() {
               <div>安徽省工程实践与创新能力大赛 <strong>三等奖</strong> (2025.08)</div>
               <div>安徽省大学生计算机博弈大赛 <strong>三等奖</strong> (2025.10)</div>
               <div>安徽省高校物联网应用创新大赛 <strong>三等奖</strong> (2025.11)</div>
-              <div>安徽省大学生化学实验创新设计竞赛 <strong>三等奖</strong> (2025.04)</div>
             </div>
           </div>
 
@@ -155,7 +179,7 @@ function Resume() {
       <section id="evaluation" className="section fade-in">
         <h2 className="section-title">自我评价</h2>
         <div className="section-content">
-          <p className="evaluation">本科期间积极参与科研与学科竞赛，多次担任项目负责人与团队队长，从机械转专业到AI，擅长跨专业协作。技术栈覆盖深度学习、嵌入式开发与 Web 全栈，能独立完成从算法设计到系统部署的完整流程。希望进一步深耕计算机视觉和深度学习方向。</p>
+          <p className="evaluation">本科期间积极参与科研与学科竞赛，多次担任项目负责人，从机械工程转专业到智能科技，擅长跨专业协作。技术栈覆盖计算机视觉、深度学习、嵌入式与 Web 开发，能独立完成从算法设计到系统部署的完整流程。希望进一步深耕多模态和深度学习方向。</p>
         </div>
       </section>
       

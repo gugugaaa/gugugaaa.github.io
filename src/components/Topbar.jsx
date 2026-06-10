@@ -28,6 +28,14 @@ function Topbar() {
             </NavLink>
           </li>
           <li>
+            <NavLink
+              to="/projects"
+              className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
+            >
+              项目
+            </NavLink>
+          </li>
+          <li>
             <NavLink 
               to="/gallery" 
               className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}

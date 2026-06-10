@@ -140,7 +140,7 @@ datasets/
 Configuration files:
 - `mydata_kaggle.yaml`: Kaggle training configuration
 
-![Dataset Visualization](assets/dataset_visualize.png)
+![Dataset Visualization](https://i.ibb.co/RTpCwkQB/dataset-visualize.png)
 
 ## 🛠️ Development
 

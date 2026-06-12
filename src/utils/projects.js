@@ -1,82 +1,11 @@
 import fm from 'front-matter';
 
-export const projectIndex = [
-  {
-    slug: 'dian_sai',
-    repo: 'dian_sai',
-    branch: 'main',
-    title: 'dian_sai',
-    description: '2025年全国大学生电子设计竞赛（C题：形状识别）',
-    language: 'Python',
-    date: '2025-08-30T01:48:58Z',
-    topics: ['nuedc', 'opencv-python', 'overlap', 'shape-detection'],
-  },
-  {
-    slug: 'riscv_cpu',
-    repo: 'riscv_cpu',
-    branch: 'master',
-    title: 'riscv_cpu',
-    description: '合工大23级，硬件综合设计课设，RV32I多周期流水线',
-    language: 'Verilog',
-    date: '2026-01-16T13:16:34Z',
-    topics: [],
-  },
-  {
-    slug: 'pii-before-imgbb',
-    repo: 'pii-before-imgbb',
-    branch: 'master',
-    title: 'pii-before-imgbb',
-    description: 'pwsh tool: blur face and PII before upload to imgbb',
-    language: 'PowerShell',
-    date: '2026-06-10T07:10:55Z',
-    topics: ['imgbb', 'pii-masking', 'powershell', 'privacy', 'yolo26'],
-  },
-  {
-    slug: 'Trash-can-Can',
-    repo: 'Trash-can-Can',
-    branch: 'main',
-    title: 'Trash-can-Can',
-    description: 'Object detection partition of waste recognize and recycle',
-    language: 'Python',
-    date: '2025-02-25T14:44:54Z',
-    topics: [],
-  },
-  {
-    slug: 'hide_and_circ',
-    repo: 'hide_and_circ',
-    branch: 'main',
-    title: 'hide_and_circ',
-    description: '从多个重叠的圆形中猜测真实轮廓',
-    language: 'Python',
-    date: '2026-06-10T07:16:28Z',
-    topics: ['circle', 'computer-vision', 'image-segmentation'],
-  },
-  {
-    slug: 'math_campus',
-    repo: 'math_campus',
-    branch: 'main',
-    title: 'math_campus',
-    description: "2025 HFUT Math Model comp | 数学建模校赛B题 | shenzhen's ebike control ",
-    language: 'Python',
-    date: '2025-10-23T15:30:50Z',
-    topics: [],
-  },
-  {
-    slug: 'study-opencv',
-    repo: 'study-opencv',
-    branch: 'master',
-    title: 'study-opencv',
-    description: '10天回忆opencv操作，以供离线编程',
-    language: 'Python',
-    date: '2026-05-19T04:55:49Z',
-    topics: ['opencv-python', 'study-guide'],
-  },
-];
-
 const readmeModules = import.meta.glob('../../project-readmes/*.md', { query: '?raw', import: 'default' });
 
 function getReadmeLoader(slug) {
-  return readmeModules[`../../project-readmes/${slug}.md`];
+  // Support case-insensitive lookup
+  const key = Object.keys(readmeModules).find(k => k.toLowerCase() === `../../project-readmes/${slug.toLowerCase()}.md`);
+  return key ? readmeModules[key] : null;
 }
 
 function normalizeReadmeMarkdown(markdown) {
@@ -92,12 +21,80 @@ function normalizeReadmeMarkdown(markdown) {
   });
 }
 
+let cachedProjects = null;
+
 export async function getProjects() {
-  return projectIndex;
+  if (cachedProjects) {
+    return cachedProjects;
+  }
+
+  const projectsMeta = {};
+  
+  // Find list.md ignoring case
+  const listKey = Object.keys(readmeModules).find(k => k.toLowerCase().endsWith('/list.md'));
+  
+  if (listKey) {
+    const listLoader = readmeModules[listKey];
+    const listContent = await listLoader();
+    
+    let currentSlug = null;
+    let fieldIndex = 0;
+
+    const lines = listContent.split('\n');
+    for (const line of lines) {
+      if (!line.trim()) continue;
+      
+      // Match hyphen and space. e.g. "- study-opencv" or "  - 教程..."
+      const match = line.match(/^(\s*)-\s+(.*)/);
+      if (match) {
+        const indent = match[1];
+        const content = match[2].trim();
+        
+        if (indent.length === 0) {
+          // Top level: slug
+          currentSlug = content.toLowerCase();
+          projectsMeta[currentSlug] = { description: '', topics: [], language: '' };
+          fieldIndex = 0;
+        } else if (currentSlug) {
+          // Indented fields
+          if (fieldIndex === 0) projectsMeta[currentSlug].description = content;
+          else if (fieldIndex === 1) projectsMeta[currentSlug].topics = content.split(',').map(t => t.trim()).filter(Boolean);
+          else if (fieldIndex === 2) projectsMeta[currentSlug].language = content;
+          fieldIndex++;
+        }
+      }
+    }
+  }
+
+  const projects = [];
+
+  for (const path of Object.keys(readmeModules)) {
+    const filename = path.split('/').pop();
+    if (filename.toLowerCase() === 'list.md') continue;
+    
+    const originalSlug = filename.replace(/\.md$/, '');
+    const slug = originalSlug.toLowerCase();
+    const meta = projectsMeta[slug] || {};
+    
+    projects.push({
+      slug: slug,
+      repo: originalSlug, // Default repo matches original slug case
+      branch: 'main',     // Default branch
+      title: originalSlug,
+      description: meta.description || '',
+      language: meta.language || '',
+      date: new Date().toISOString(), // Fallback date
+      topics: meta.topics || [],
+    });
+  }
+
+  cachedProjects = projects;
+  return projects;
 }
 
 export async function getProject(slug) {
-  const project = projectIndex.find(item => item.slug === slug);
+  const projects = await getProjects();
+  const project = projects.find(item => item.slug === slug.toLowerCase());
   const loader = getReadmeLoader(slug);
 
   if (!project || !loader) {
@@ -107,12 +104,17 @@ export async function getProject(slug) {
   const markdown = await loader();
   const { attributes, body } = fm(markdown);
 
+  // Allow front-matter in markdown to override defaults
+  const branch = attributes.branch || project.branch;
+  const repo = attributes.repo || project.repo;
+
   return {
     ...project,
     ...attributes,
     content: normalizeReadmeMarkdown(body),
-    githubUrl: `https://github.com/gugugaaa/${project.repo}`,
-    rawBaseUrl: `https://raw.githubusercontent.com/gugugaaa/${project.repo}/${project.branch}/`,
-    blobBaseUrl: `https://github.com/gugugaaa/${project.repo}/blob/${project.branch}/`,
+    githubUrl: `https://github.com/gugugaaa/${repo}`,
+    rawBaseUrl: `https://raw.githubusercontent.com/gugugaaa/${repo}/${branch}/`,
+    blobBaseUrl: `https://github.com/gugugaaa/${repo}/blob/${branch}/`,
   };
 }
+

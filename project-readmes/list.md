@@ -1,69 +1,71 @@
-- Chem_Lab_detect
-  - Modules and pipelines of the chem lab experiment detect project
-  - 
-  - Python
+- 项目
+  - Chem_Lab_detect
+    - Modules and pipelines of the chem lab experiment detect project
+    - 
+    - Python
+  
+  - smart_education
+    - 多Agent工作流验证版本
+    - llm, multi-agent, workflow-engine
+    - Python
 
-- dian_sai
-  - 2025年全国大学生电子设计竞赛（C题：形状识别）
-  - nuedc, opencv-python, overlap, shape-detection
-  - Python
+  - tgbot
+    - Telegram ChatBot，解决了 worker 壁钟墙，可流式传输
+    - cloudflare, openrouter, sse, telegrambot
+    - JavaScript
 
-- hide_and_circ
-  - 从多个重叠的圆形中猜测真实轮廓
-  - circle, computer-vision, image-segmentation
-  - Python
+  - pii-before-imgbb
+    - pwsh tool: blur face and PII before upload to imgbb
+    - imgbb, pii-masking, powershell, privacy, yolo26
+    - PowerShell
 
-- math-haidian
-  - 统计建模省赛，海淀区极端降雨下，老年人服务网络韧性
-  - competition, math-modeling
-  - Python
+  - hide_and_circ
+    - 从多个重叠的圆形中猜测真实轮廓
+    - circle, computer-vision, image-segmentation
+    - Python
 
-- math_campus
-  - 2025 HFUT Math Model comp | 数学建模校赛B题 | shenzhen's ebike control 
-  - 
-  - Python
+  - pdf2pic
+    - pwsh工具，把 pdf 的某些页面快速合并截图，自带审计
+    - pdf, powershell, screenshot
+    - Python
 
-- math_final
-  - 2025数学建模A题国赛复评，NIPT的时点选择与胎儿的异常判定
-  - competition, math-modeling
-  - Python
+  - riscv_cpu
+    - 合工大23级，硬件综合设计课设，RV32I多周期流水线
+    - rv32i, vivado
+    - Verilog
 
-- pdf2pic
-  - pwsh工具，把 pdf 的某些页面快速合并截图，自带审计
-  - pdf, powershell, screenshot
-  - Python
+  - study-opencv
+    - 教程：10天回忆opencv操作，以供离线编程
+    - opencv-python, study-guide
+    - Python
 
-- pii-before-imgbb
-  - pwsh tool: blur face and PII before upload to imgbb
-  - imgbb, pii-masking, powershell, privacy, yolo26
-  - PowerShell
+- 竞赛
+  - dian_sai
+    - 2025年全国大学生电子设计竞赛（C题：形状识别）
+    - nuedc, opencv-python, overlap, shape-detection
+    - Python
 
-- riscv_cpu
-  - 合工大23级，硬件综合设计课设，RV32I多周期流水线
-  - rv32i, vivado
-  - Verilog
+  - Trash-can-Can
+    - 安徽省工创赛垃圾分类赛道,视觉和电控部分代码
+    - competition, raspberry-pi, trash-sorting, yolo11
+    - Python
 
-- smart_education
-  - 多Agent工作流验证版本
-  - llm, multi-agent, workflow-engine
-  - Python
+  - trashcan_ui
+    - 安徽省工创赛垃圾分类赛道,前端部分代码
+    - competition, frontend, raspberrypi
+    - Python
 
-- study-opencv
-  - 教程：10天回忆opencv操作，以供离线编程
-  - opencv-python, study-guide
-  - Python
+  - math-haidian
+    - 统计建模省赛，海淀区极端降雨下，老年人服务网络韧性
+    - competition, math-modeling
+    - Python
+    
+  - math_final
+    - 2025数学建模A题国赛复评，NIPT的时点选择与胎儿的异常判定
+    - competition, math-modeling
+    - Python
 
-- tgbot
-  - Telegram ChatBot，解决了 worker 壁钟墙，可流式传输
-  - cloudflare, openrouter, sse, telegrambot
-  - JavaScript
-
-- Trash-can-Can
-  - 安徽省工创赛垃圾分类赛道,视觉和电控部分代码
-  - competition, raspberry-pi, trash-sorting, yolo11
-  - Python
-
-- trashcan_ui
-  - 安徽省工创赛垃圾分类赛道,前端部分代码
-  - competition, frontend, raspberrypi
-  - Python
+  - math_campus
+    - 2025 HFUT Math Model comp | 数学建模校赛B题 | shenzhen's ebike control 
+    - 
+    - Python

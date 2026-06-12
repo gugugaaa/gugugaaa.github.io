@@ -4,6 +4,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkBreaks from 'remark-breaks';
 import Layout from '../components/Layout';
 import { getProject } from '../utils/projects';
+import { markdownMermaidPlugins, MermaidBlock } from '../utils/markdownMermaid';
 import './ProjectPost.css';
 
 function isAbsoluteUrl(value) {
@@ -63,6 +64,7 @@ function ProjectPost() {
         {children}
       </a>
     ),
+    MermaidBlock,
   };
 
   return (
@@ -83,7 +85,7 @@ function ProjectPost() {
             </div>
           )}
           <div className="markdown-body">
-            <ReactMarkdown remarkPlugins={[remarkBreaks]} components={components}>
+            <ReactMarkdown remarkPlugins={[remarkBreaks]} rehypePlugins={markdownMermaidPlugins} components={components}>
               {project.content}
             </ReactMarkdown>
           </div>

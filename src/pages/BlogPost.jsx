@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkBreaks from 'remark-breaks';
 import { getPost } from '../utils/posts';
+import { markdownMermaidPlugins, MermaidBlock } from '../utils/markdownMermaid';
 import Layout from '../components/Layout';
 import './BlogPost.css';
 
@@ -95,7 +96,8 @@ function BlogPost() {
     h6: ({node, children, ...props}) => {
       const id = getText(children).toLowerCase().replace(/\s+/g, '-') || '';
       return <h6 id={id} {...props}>{children}</h6>;
-    }
+    },
+    MermaidBlock,
   };
 
   const sidebarContent = (
@@ -135,7 +137,7 @@ function BlogPost() {
               </div>
             )}
             <div className="markdown-body">
-              <ReactMarkdown remarkPlugins={[remarkBreaks]} components={components}>
+              <ReactMarkdown remarkPlugins={[remarkBreaks]} rehypePlugins={markdownMermaidPlugins} components={components}>
                 {post.content}
               </ReactMarkdown>
             </div>

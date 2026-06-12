@@ -84,6 +84,20 @@
   font-weight: 500;
 }
 
+.project-group {
+  margin-bottom: 40px;
+}
+
+.project-group-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border-color, #eaeaea);
+  color: var(--text-color, #333);
+}
+
 @media (max-width: 640px) {
   .project-card-header {
     display: block;

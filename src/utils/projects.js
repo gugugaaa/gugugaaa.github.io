@@ -23,12 +23,68 @@ function normalizeReadmeMarkdown(markdown) {
 
 let cachedProjects = null;
 
+function parseProjectList(listContent) {
+  const groups = [];
+  let currentGroup = null;
+  let currentProject = null;
+  let fieldIndex = 0;
+
+  for (const line of listContent.split('\n')) {
+    if (!line.trim()) continue;
+
+    const match = line.match(/^(\s*)-\s+(.*)$/);
+    if (!match) continue;
+
+    const indent = match[1].length;
+    const content = match[2].trim();
+
+    if (indent === 0) {
+      currentGroup = {
+        key: content.toLowerCase(),
+        label: content,
+        projects: [],
+      };
+      groups.push(currentGroup);
+      currentProject = null;
+      fieldIndex = 0;
+      continue;
+    }
+
+    if (indent === 2 && currentGroup) {
+      currentProject = {
+        slug: content.toLowerCase(),
+        groupKey: currentGroup.key,
+        groupLabel: currentGroup.label,
+        groupOrder: groups.length - 1,
+        itemOrder: currentGroup.projects.length,
+        description: '',
+        topics: [],
+        language: '',
+      };
+      currentGroup.projects.push(currentProject);
+      fieldIndex = 0;
+      continue;
+    }
+
+    if (!currentProject) continue;
+
+    if (fieldIndex === 0) currentProject.description = content;
+    else if (fieldIndex === 1) currentProject.topics = content.split(',').map(t => t.trim()).filter(Boolean);
+    else if (fieldIndex === 2) currentProject.language = content;
+
+    fieldIndex++;
+  }
+
+  return groups;
+}
+
 export async function getProjects() {
   if (cachedProjects) {
     return cachedProjects;
   }
 
   const projectsMeta = {};
+  const projectGroups = [];
   
   // Find list.md ignoring case
   const listKey = Object.keys(readmeModules).find(k => k.toLowerCase().endsWith('/list.md'));
@@ -36,32 +92,19 @@ export async function getProjects() {
   if (listKey) {
     const listLoader = readmeModules[listKey];
     const listContent = await listLoader();
-    
-    let currentSlug = null;
-    let fieldIndex = 0;
 
-    const lines = listContent.split('\n');
-    for (const line of lines) {
-      if (!line.trim()) continue;
-      
-      // Match hyphen and space. e.g. "- study-opencv" or "  - 教程..."
-      const match = line.match(/^(\s*)-\s+(.*)/);
-      if (match) {
-        const indent = match[1];
-        const content = match[2].trim();
-        
-        if (indent.length === 0) {
-          // Top level: slug
-          currentSlug = content.toLowerCase();
-          projectsMeta[currentSlug] = { description: '', topics: [], language: '' };
-          fieldIndex = 0;
-        } else if (currentSlug) {
-          // Indented fields
-          if (fieldIndex === 0) projectsMeta[currentSlug].description = content;
-          else if (fieldIndex === 1) projectsMeta[currentSlug].topics = content.split(',').map(t => t.trim()).filter(Boolean);
-          else if (fieldIndex === 2) projectsMeta[currentSlug].language = content;
-          fieldIndex++;
-        }
+    for (const group of parseProjectList(listContent)) {
+      projectGroups.push(group);
+      for (const project of group.projects) {
+        projectsMeta[project.slug] = {
+          description: project.description,
+          topics: project.topics,
+          language: project.language,
+          groupKey: group.key,
+          groupLabel: group.label,
+          groupOrder: project.groupOrder,
+          itemOrder: project.itemOrder,
+        };
       }
     }
   }
@@ -85,8 +128,18 @@ export async function getProjects() {
       language: meta.language || '',
       date: new Date().toISOString(), // Fallback date
       topics: meta.topics || [],
+      categoryKey: meta.groupKey || '',
+      categoryLabel: meta.groupLabel || '',
+      categoryOrder: meta.groupOrder ?? Number.MAX_SAFE_INTEGER,
+      projectOrder: meta.itemOrder ?? Number.MAX_SAFE_INTEGER,
     });
   }
+
+  projects.sort((a, b) => {
+    if (a.categoryOrder !== b.categoryOrder) return a.categoryOrder - b.categoryOrder;
+    if (a.projectOrder !== b.projectOrder) return a.projectOrder - b.projectOrder;
+    return a.title.localeCompare(b.title);
+  });
 
   cachedProjects = projects;
   return projects;

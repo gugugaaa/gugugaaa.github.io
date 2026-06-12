@@ -20,7 +20,7 @@ python main_tester.py
 
 | 数字识别 | 旋转重叠识别 |
 |---------|-------------|
-| ![数字识别](https://i.ibb.co/FkPy8kyk/numbers.jpg) | ![重叠识别](https://i.ibb.co/MxgXVXkd/overlap.jpg) |
+| ![数字识别](docs/img/numbers.jpg) | ![重叠识别](docs/img/overlap.jpg) |
 
 ## 系统架构
 
@@ -55,7 +55,7 @@ flowchart TD
 ## 赛后复盘
 
 ### 致命问题
-<img src="https://i.ibb.co/HpfDWv15/diff.png" alt="对比图" width="300" />
+<img src="docs/img/diff.png" alt="对比图" width="300" />
 
 黑色定位三角形画在黑边内框，破坏Canny边缘 → 无法solve PnP定位和测边长
 

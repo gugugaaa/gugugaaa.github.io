@@ -1,68 +1,69 @@
 # pii-before-imgbb
 
-Blur faces (by local YOLO26) and other PIIs Before Upload images to [ImgBB](https://imgbb.com/) from the command line. Powershell scripts. 
+在通过命令行将图片上传到 [ImgBB](https://imgbb.com/) 之前，在本地使用 YOLO26 模型对面部和其他个人隐私信息（PII）进行模糊处理。基于 PowerShell 脚本实现。
 
 <img src="https://i.ibb.co/QvFyp2Gz/sample.png" alt="sample" width="500" />
 
-## Features
+## 特点
 
-- **Batch** — pass files or folders, get back URLs
-- **Face blur** — face detect + Gauss blur
-- **Manual edit** — plt GUI for fine-tuning (blur / blackout)
-- **Clipboard** — copies all URLs to clipboard
-- **Speed** — downscale blur, clamp long edge
+- **批量处理** — 支持传入文件或文件夹，并返回图片链接
+- **人脸模糊** — 人脸检测 + 高斯模糊
+- **手动编辑** — 提供 Matplotlib GUI 界面用于微调（模糊 / 纯黑遮挡）
+- **剪贴板支持** — 自动将所有生成的链接复制到剪贴板
+- **速度优化** — 降采样模糊处理，限制图片长边尺寸
 
-## Prerequisites
+## 依赖
 
-- Windows with PowerShell 7+ (`pwsh`)
-- [uv](https://docs.astral.sh/uv/) (Python package manager)
-- An [ImgBB API key](https://api.imgbb.com/)
+- Windows 和 PowerShell 7+ (`pwsh`)
+- [uv](https://docs.astral.sh/uv/)
+- [ImgBB API 密钥](https://api.imgbb.com/)
 
+## 安装
 ## Setup
 
 ```powershell
-git clone https://github.com/gugugaaa/imgbb-upload.git
+git clone [https://github.com/gugugaaa/imgbb-upload.git](https://github.com/gugugaaa/imgbb-upload.git)
 cd imgbb-upload
 
-# Set your API key (persistent, user-level)
-[Environment]::SetEnvironmentVariable('IMGBB_API_KEY', 'your-key-here', 'User')
+# 设置 API 密钥（持久化，无需UAC）
+[Environment]::SetEnvironmentVariable('IMGBB_API_KEY', 'your-api-key', 'User')
 
-# venv and launcher
-.\install.ps1   # %LOCALAPPDATA%\Programs\imgbb-upload
-# or
-.\install.ps1 -LinkDir 'D:\tools\bin' # somewhere in your PATH
+# 创建虚拟环境并安装启动器
+.\install.ps1   # 默认安装至 %LOCALAPPDATA%\Programs\imgbb-upload
+# 或者指定路径
+.\install.ps1 -LinkDir 'D:\tools\bin' # PATH 中的某处
 ```
 
-## Usage
+## 使用
 
 ```powershell
-# Normal upload
+# 常规上传
 imgbb photo.jpg
-imgbb C:\Users\your-user-name\Pictures
-imgbb ./images   # supports path in both styles
-imgbb -NoResize photo.jpg   # or clamp the long edge to -MaxSize=1920
+imgbb C:\Users\你的用户名\Pictures
+imgbb ./images   # 支持各种路径格式
+imgbb -NoResize photo.jpg   # 或者限制长边尺寸，例如 -MaxSize=1920
 
-# Blur faces
-imgbb -RemovePrivacy photo.jpg   # With gui you can check and blur other PIIs
-imgbb -Rm -NoGUI photo.jpg       # 'Rm' is alias to RemovePrivacy
+# 模糊处理
+imgbb -RemovePrivacy photo.jpg   # 开启 GUI 即可检查并模糊其他隐私信息
+imgbb -Rm -NoGUI photo.jpg       # 'Rm' 缩写
 
-# Copy direct links
+# 复制直链
 imgbb -CopyUrl photo1.jpg photo2.png
 
-# Pipeline  
+# 管道操作  
 imgbb -PassThru photo.jpg | Select-Object ImageUrl
 ```
-- to **comform**: press Done btn
-- to **skip**: close the GUI
-- to **end batch**: close the pwsh
+- to **确认**: 点击 Done 按钮
+- to **跳过**: 直接关闭 GUI 界面
+- to **结束批量任务**: 关闭 pwsh 终端
 
-> If u change your mind: all images will be uploaded at once only after the whole batch succeed.
+> 提示：如果中途反悔：所有图片仅在整个批处理任务成功完成后才会一次性上传。
 
 ### Model
 
 <img src="https://i.ibb.co/rRpVrJnY/val-batch2-pred.jpg" alt="val-batch2-pred"  width="500" />
 
-**yolo 26 nano** trained on head-detection-vornn_dataset on t4*2, ~5MB
+**yolo 26 nano** 模型在双 T4 显卡上基于 head-detection-vornn_dataset 训练，大小约 5MB。
 [kaggle notebook](https://www.kaggle.com/code/codingbearhsun/head-detection),
 
 ```python
@@ -76,11 +77,11 @@ Box(P      R          mAP50      mAP50-95)
 0.895      0.849      0.916      0.455
 ```
 
-> this dataset is more robust than those face datasets. 
-> default conf=0.1, but still I suggest open GUI and check 
+> 该数据集比常规的人脸数据集鲁棒性更强。
+> default conf=0.1, 但我仍建议打开 GUI 进行人工检查
 
 
-## Project Structure
+## 文件结构
 
 ```
 imgbb-upload/
@@ -91,9 +92,9 @@ imgbb-upload/
 
 ## License
 
-[AGPL-3.0](LICENSE) — inherited from [Ultralytics YOLO](https://github.com/ultralytics/ultralytics).
+[AGPL-3.0](LICENSE) — 继承自 [Ultralytics YOLO](https://github.com/ultralytics/ultralytics).
 
-## Cites
+## 引用和致谢
 
 ```latex
 @software{yolo26_ultralytics,

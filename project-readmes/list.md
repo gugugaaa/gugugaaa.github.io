@@ -1,12 +1,13 @@
-- 项目
-  - Chem_Lab_detect
-    - Modules and pipelines of the chem lab experiment detect project
-    - 
-    - Python
-  
+- 代码
+
   - smart_education
     - 多Agent工作流验证版本
     - llm, multi-agent, workflow-engine
+    - Python
+
+  - Chem_Lab_detect
+    - 为化学实验仪器和操作实时检测和评分
+    - chemistry, lab, action-score
     - Python
 
   - tgbot
@@ -15,7 +16,7 @@
     - JavaScript
 
   - pii-before-imgbb
-    - pwsh tool: blur face and PII before upload to imgbb
+    - pwsh 工具：上传图片前在本地打码
     - imgbb, pii-masking, powershell, privacy, yolo26
     - PowerShell
 
@@ -27,12 +28,7 @@
   - pdf2pic
     - pwsh工具，把 pdf 的某些页面快速合并截图，自带审计
     - pdf, powershell, screenshot
-    - Python
-
-  - riscv_cpu
-    - 合工大23级，硬件综合设计课设，RV32I多周期流水线
-    - rv32i, vivado
-    - Verilog
+    - PowerShell
 
   - study-opencv
     - 教程：10天回忆opencv操作，以供离线编程
@@ -41,7 +37,7 @@
 
 - 数据集
   - trash-sort
-    - 安徽省 工创赛 垃圾分类 自制数据集 2000张图片 目标检测
+    - 安徽省 工创赛 垃圾分类 数据集 2000张图片 目标检测
     - image, environment, object-detection
     - Dataset
 
@@ -61,11 +57,6 @@
     - Dataset
 
 - 竞赛
-  - dian_sai
-    - 2025年全国大学生电子设计竞赛（C题：形状识别）
-    - nuedc, opencv-python, overlap, shape-detection
-    - Python
-
   - Trash-can-Can
     - 安徽省工创赛垃圾分类赛道,视觉和电控部分代码
     - competition, raspberry-pi, trash-sorting, yolo11
@@ -75,6 +66,12 @@
     - 安徽省工创赛垃圾分类赛道,前端部分代码
     - competition, frontend, raspberrypi
     - Python
+	
+  - dian_sai
+    - 2025年全国大学生电子设计竞赛（C题：形状识别）
+    - nuedc, opencv-python, overlap, shape-detection
+    - Python
+
 
   - math-haidian
     - 统计建模省赛，海淀区极端降雨下，老年人服务网络韧性

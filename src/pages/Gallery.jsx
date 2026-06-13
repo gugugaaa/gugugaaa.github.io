@@ -78,7 +78,7 @@ function Gallery() {
       <ul>
         <li><a href="#awards">获奖</a></li>
         <li><a href="#projects">项目</a></li>
-        <li><a href="#daily">日常</a></li>
+        <li><a href="#daily">竞赛和活动</a></li>
       </ul>
     </nav>
   );
@@ -88,7 +88,7 @@ function Gallery() {
       <div className="gallery-container">
         {renderSection('awards', '获奖', galleryData.awards)}
         {renderSection('projects', '项目', galleryData.projects)}
-        {renderSection('daily', '日常', galleryData.daily)}
+        {renderSection('daily', '竞赛和活动', galleryData.daily)}
       </div>
 
       {/* Lightbox */}

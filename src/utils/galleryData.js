@@ -9,11 +9,14 @@ export const galleryData = {
     { url: 'https://i.ibb.co/TDFCQz9w/image.jpg', title: '安徽省大学生电子设计大赛 三等奖' },
     { url: 'https://i.ibb.co/9Dhq1R5/image.jpg', title: '安徽省工程实践与创新能力大赛 三等奖' },
     { url: 'https://i.ibb.co/fdtmYDZJ/image.jpg', title: '安徽省大学生计算机博弈大赛 三等奖' },
+    { url: 'https://i.ibb.co/Wp23qvTW/image.png', title: '安徽省高校物联网应用创新大赛 三等奖' },
     { url: 'https://i.ibb.co/Txv50Xhk/image.png', title: '安徽省大学生化学实验创新设计竞赛 三等奖' },
     { url: 'https://i.ibb.co/6cqfYPTp/image.jpg', title: '合肥工业大学 计算机设计 二等奖' },
     { url: 'https://i.ibb.co/7dWBx71N/image.png', title: '合肥工业大学 计算机设计 二等奖（大二）' },
+    { url: 'https://i.ibb.co/LzZtXRDz/image.jpg', title: '合肥工业大学大学生创新大赛 银奖' },
     { url: 'https://i.ibb.co/mVk0Rqzv/image.jpg', title: '合肥工业大学 二等奖学金' },
-    { url: 'https://i.ibb.co/cXsgtrnM/image.jpg', title: '合肥工业大学 三等奖学金' }
+    { url: 'https://i.ibb.co/cXsgtrnM/image.jpg', title: '合肥工业大学 三等奖学金' },
+    { url: 'https://i.ibb.co/Myf4P5zw/image.png', title: '专利授权' }
   ],
   projects: [
     { url: 'https://i.ibb.co/pjWFhKVM/image.png', title: '创客空间' },
@@ -22,11 +25,6 @@ export const galleryData = {
     { url: 'https://i.ibb.co/tPhJGBL2/8-2.jpg', title: '工创赛垃圾桶实拍2' },
     { url: 'https://i.ibb.co/v6tj1BQk/9.jpg', title: '工创赛调试中' },
     { url: 'https://i.ibb.co/JjTN1C04/0.jpg', title: '实验室项目答辩' },
-
-
-
-
-
   ],
   daily: [
     { url: 'https://i.ibb.co/Qv0LWy8z/1.jpg', title: '去北师大宣城中学宣讲' },

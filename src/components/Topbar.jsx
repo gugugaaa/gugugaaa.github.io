@@ -19,20 +19,13 @@ function Topbar() {
               主页
             </NavLink>
           </li>
-          <li>
-            <NavLink 
-              to="/blog" 
-              className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
-            >
-              博客
-            </NavLink>
-          </li>
+          {/* 临时隐藏了博客按钮，以后再弄 */}
           <li>
             <NavLink
               to="/projects"
               className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
             >
-              项目
+              成果
             </NavLink>
           </li>
           <li>

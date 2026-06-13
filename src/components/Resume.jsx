@@ -33,8 +33,8 @@ function Resume() {
             </div>
           </div>
           <p className="details">
-            GPA：3.53 / 4.3<br/>
-            专业排名：33 / 149（22%）<br/>
+            GPA：3.54 / 4.3<br/>
+            专业排名：31 / 149（21%）<br/>
             CET-6：643 / CET-4：610
           </p>
         </div>
@@ -86,9 +86,9 @@ function Resume() {
               <h3 className="project-name">智能生活垃圾分类垃圾桶</h3>
               <span className="project-date">2024.07 - 2025.04</span>
             </div>
-            <p className="project-desc">自建数据集训练超轻量YOLO模型，结合树莓派与Arduino实现舵机控制与倾倒机械结构的自动垃圾分类。</p>
+            <p className="project-desc">自建数据集训练轻量模型，结合树莓派与Arduino实现舵机控制与倾倒机械结构的自动垃圾分类。</p>
             <div className="project-tags">
-              <span>YOLO轻量化</span><span>树莓派</span><span>Arduino</span><span>机械建模</span>
+              <span>硬件电控</span><span>树莓派</span><span>Arduino</span><span>垃圾分类</span>
             </div>
           </div>
           <div className="project-item">
@@ -98,7 +98,7 @@ function Resume() {
             </div>
             <p className="project-desc">融合RGB与MiDaS深度特征，合成像素级缺陷数据集，实现高压电塔机械缺陷的精准识别与定位。</p>
             <div className="project-tags">
-              <span>特征融合</span><span>数据合成</span><span>缺陷检测</span><span>专利发明</span>
+              <span>特征融合</span><span>数据合成</span><span>缺陷检测</span><span>发明专利</span>
             </div>
           </div>
         </div>
@@ -111,7 +111,7 @@ function Resume() {
           <div className="subsection">
             <h3>学术专利</h3>
             <div className="row">
-              <div className="row-main">发明专利：《基于RGB与深度图像融合的电塔机械缺陷检测方法》（已授权，第三发明人） (2025.11 申请)</div>
+              <div className="row-main">发明专利：《基于RGB与深度图像融合的电塔机械缺陷检测方法》（第三发明人） (2026.5 授权)</div>
             </div>
           </div>
 
@@ -124,7 +124,7 @@ function Resume() {
           </div>
 
           <div className="subsection">
-            <h3>省级荣誉 <span>(均担任队长/第二位)</span></h3>
+            <h3>省级荣誉 <span></span></h3>
             <div className="award-grid">
               <div>安徽省大学生数学建模竞赛 <strong>一等奖</strong> (2025.05)</div>
               <div>安徽省大学生节能减排竞赛 <strong>一等奖</strong> (2025.06)</div>
@@ -139,7 +139,7 @@ function Resume() {
           <div className="subsection">
             <h3>校级与奖学金</h3>
             <div className="award-grid">
-              <div>合肥工业大学大学生创新大赛 <strong>金奖</strong> (2025.06)</div>
+              <div>合肥工业大学大学生创新大赛 <strong>银奖</strong> (2025.06)</div>
               <div>合肥工业大学计算机设计大赛 <strong>二等奖</strong> (2025.06)</div>
               <div>合肥工业大学 <strong>二等奖学金</strong> (2024.10)</div>
               <div>合肥工业大学 <strong>三等奖学金</strong> (2025.10)</div>

@@ -27,10 +27,27 @@ function ProjectPost() {
   const { slug } = useParams();
   const [project, setProject] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [toc, setToc] = useState([]);
 
   useEffect(() => {
     async function loadProject() {
       const fetchedProject = await getProject(slug);
+      if (fetchedProject) {
+        const headings = [];
+        const lines = fetchedProject.content.split('\n');
+        lines.forEach(line => {
+          const trimmedLine = line.trim();
+          const match = trimmedLine.match(/^(#{1,6})\s+(.+)$/);
+          if (match) {
+            headings.push({
+              level: match[1].length,
+              text: match[2],
+              id: match[2].toLowerCase().replace(/\s+/g, '-')
+            });
+          }
+        });
+        setToc(headings);
+      }
       setProject(fetchedProject);
       setLoading(false);
     }
@@ -59,6 +76,20 @@ function ProjectPost() {
     );
   }
 
+  const getText = (children) => {
+    let text = '';
+    React.Children.forEach(children, child => {
+      if (typeof child === 'string') {
+        text += child;
+      } else if (child && child.props && child.props.children) {
+        text += getText(child.props.children);
+      }
+    });
+    return text;
+  };
+
+  const headingId = (children) => getText(children).toLowerCase().replace(/\s+/g, '-') || '';
+
   const components = {
     img: ({ node, src, alt, ...props }) => (
       <img src={resolveRepoUrl(src, project.rawBaseUrl)} alt={alt || ''} {...props} />
@@ -68,11 +99,29 @@ function ProjectPost() {
         {children}
       </a>
     ),
+    h1: ({node, children, ...props}) => <h1 id={headingId(children)} {...props}>{children}</h1>,
+    h2: ({node, children, ...props}) => <h2 id={headingId(children)} {...props}>{children}</h2>,
+    h3: ({node, children, ...props}) => <h3 id={headingId(children)} {...props}>{children}</h3>,
+    h4: ({node, children, ...props}) => <h4 id={headingId(children)} {...props}>{children}</h4>,
+    h5: ({node, children, ...props}) => <h5 id={headingId(children)} {...props}>{children}</h5>,
+    h6: ({node, children, ...props}) => <h6 id={headingId(children)} {...props}>{children}</h6>,
     MermaidBlock,
   };
 
+  const sidebarContent = (
+    <nav className="sidebar-nav">
+      <ul style={{ paddingLeft: 0, listStyle: 'none' }}>
+        {toc.map((heading, i) => (
+          <li key={i} style={{ paddingLeft: `${(heading.level - 1) * 15}px`, marginBottom: '8px' }}>
+            <a href={`#${heading.id}`} style={{ fontSize: '0.95rem', color: 'var(--text-color)' }}>{heading.text}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+
   return (
-    <Layout>
+    <Layout sidebarContent={sidebarContent}>
       <div className="project-post-container">
         <div className="project-post-content">
           <Link to="/projects" className="back-link">← 返回项目列表</Link>

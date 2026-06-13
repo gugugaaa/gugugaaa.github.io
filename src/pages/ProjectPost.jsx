@@ -16,6 +16,10 @@ function resolveRepoUrl(value, baseUrl) {
     return value;
   }
 
+  if (!baseUrl) {
+    return value;
+  }
+
   return new URL(value.replace(/^\.\//, ''), baseUrl).href;
 }
 
@@ -74,7 +78,7 @@ function ProjectPost() {
           <Link to="/projects" className="back-link">← 返回项目列表</Link>
           <div className="project-post-header">
             <h1 className="project-post-title">{project.title}</h1>
-            <a className="github-link" href={project.githubUrl}>GitHub</a>
+            <a className="github-link" href={project.linkUrl}>{project.linkLabel}</a>
           </div>
           <p className="project-post-desc">{project.description}</p>
           {project.topics.length > 0 && (

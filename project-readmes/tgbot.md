@@ -14,12 +14,8 @@ Cloudflare Workers + Durable Objs 部署的 Telegram AI 机器人，默认通过
 		- 自定义系统提示词
 		- 其他配置
 
-<table border="0">
-  <tr>
-    <td><img src="https://i.ibb.co/VcxjjyHM/1.png" alt="设置自定义Prompt" height="400" /></td>
-    <td><img src="https://i.ibb.co/1GpMFQJP/2.png" alt="流式传输" height="400" /></td>
-  </tr>
-</table>
+<img src="https://i.ibb.co/VcxjjyHM/1.png" alt="设置自定义Prompt" height="100" />
+<img src="https://i.ibb.co/1GpMFQJP/2.png" alt="流式传输" height="100" />
 
 ## 环境要求
 - Node.js & npm

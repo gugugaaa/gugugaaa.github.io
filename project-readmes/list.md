@@ -39,6 +39,22 @@
     - opencv-python, study-guide
     - Python
 
+- 数据集
+  - trash-sort
+    - 安徽省 工创赛 垃圾分类 自制数据集 2000张图片 目标检测
+    - image, environment, object-detection
+    - Dataset
+
+  - cylinder-landmark-json
+    - 量筒关键点数据集，标注在crop后的图片上
+    - chemistry, pose-detection
+    - Dataset
+
+  - vessel-box-pre
+    - 实验仪器bbox数据集，1100张，3种仪器
+    - chemistry, object-detection
+    - Dataset
+
 - 竞赛
   - dian_sai
     - 2025年全国大学生电子设计竞赛（C题：形状识别）

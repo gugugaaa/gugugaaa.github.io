@@ -21,6 +21,10 @@ function normalizeReadmeMarkdown(markdown) {
   });
 }
 
+function isAbsoluteUrl(value) {
+  return /^(https?:|data:|mailto:|#)/i.test(value || '');
+}
+
 let cachedProjects = null;
 
 function parseProjectList(listContent) {
@@ -160,14 +164,30 @@ export async function getProject(slug) {
   // Allow front-matter in markdown to override defaults
   const branch = attributes.branch || project.branch;
   const repo = attributes.repo || project.repo;
+  const isDataset = project.categoryKey === '数据集';
+  const defaultLinkUrl = isDataset
+    ? `https://www.kaggle.com/datasets/codingbearhsun/${repo}`
+    : `https://github.com/gugugaaa/${repo}`;
+  const defaultLinkLabel = isDataset ? 'Kaggle' : 'GitHub';
+  const defaultRawBaseUrl = isDataset
+    ? ''
+    : `https://raw.githubusercontent.com/gugugaaa/${repo}/${branch}/`;
+  const defaultBlobBaseUrl = isDataset
+    ? ''
+    : `https://github.com/gugugaaa/${repo}/blob/${branch}/`;
+  const linkUrl = attributes.linkUrl || defaultLinkUrl;
+  const linkLabel = attributes.linkLabel || defaultLinkLabel;
+  const rawBaseUrl = attributes.rawBaseUrl || defaultRawBaseUrl;
+  const blobBaseUrl = attributes.blobBaseUrl || defaultBlobBaseUrl;
 
   return {
     ...project,
     ...attributes,
     content: normalizeReadmeMarkdown(body),
-    githubUrl: `https://github.com/gugugaaa/${repo}`,
-    rawBaseUrl: `https://raw.githubusercontent.com/gugugaaa/${repo}/${branch}/`,
-    blobBaseUrl: `https://github.com/gugugaaa/${repo}/blob/${branch}/`,
+    linkUrl,
+    linkLabel,
+    githubUrl: linkUrl,
+    rawBaseUrl: !rawBaseUrl || isAbsoluteUrl(rawBaseUrl) ? rawBaseUrl : `${rawBaseUrl}/`,
+    blobBaseUrl: !blobBaseUrl || isAbsoluteUrl(blobBaseUrl) ? blobBaseUrl : `${blobBaseUrl}/`,
   };
 }
-

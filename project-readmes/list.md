@@ -54,6 +54,11 @@
     - 实验仪器bbox数据集，1100张，3种仪器
     - chemistry, object-detection
     - Dataset
+	
+  - ascii-gram
+    - 文本描述转ASCII画图 alpaca数据集 英文 2000条
+    - Data Cleaning, Graph, Text-To-Text Generation
+    - Dataset
 
 - 竞赛
   - dian_sai
@@ -83,5 +88,5 @@
 
   - math_campus
     - 2025 HFUT Math Model comp | 数学建模校赛B题 | shenzhen's ebike control 
-    - 
+    - competition, math-modeling
     - Python

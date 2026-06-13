@@ -148,6 +148,11 @@
   padding: 8px 10px;
 }
 
+.project-post-content .markdown-body th {
+  background: #f5f5f5;
+  font-weight: 600;
+}
+
 @media (max-width: 640px) {
   .project-post-header {
     display: block;

@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkBreaks from 'remark-breaks';
 import { getPost } from '../utils/posts';
-import { markdownMermaidPlugins, MermaidBlock } from '../utils/markdownMermaid';
+import { markdownRemarkPlugins, markdownRehypePlugins, MermaidBlock } from '../utils/markdownMermaid';
 import Layout from '../components/Layout';
 import './BlogPost.css';
 
@@ -137,7 +137,7 @@ function BlogPost() {
               </div>
             )}
             <div className="markdown-body">
-              <ReactMarkdown remarkPlugins={[remarkBreaks]} rehypePlugins={markdownMermaidPlugins} components={components}>
+              <ReactMarkdown remarkPlugins={[remarkBreaks, ...markdownRemarkPlugins]} rehypePlugins={markdownRehypePlugins} components={components}>
                 {post.content}
               </ReactMarkdown>
             </div>

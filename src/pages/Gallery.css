@@ -17,7 +17,6 @@
   margin-top: 0;
 }
 
-/* Masonry Layout */
 .masonry {
   display: flex;
   gap: 20px;
@@ -33,7 +32,7 @@
 
 .masonry-item {
   background-color: var(--card-bg, #fff);
-  border-radius: 12px;
+  border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   border: 1px solid var(--border-color, #eaeaea);
@@ -51,6 +50,13 @@
   width: 100%;
   display: block;
   transition: transform 0.5s ease;
+}
+
+.masonry-spacer {
+  width: 100%;
+  flex: 0 0 auto;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .masonry-item:hover img {

@@ -61,17 +61,11 @@
     - 安徽省工创赛垃圾分类赛道,视觉和电控部分代码
     - competition, raspberry-pi, trash-sorting, yolo11
     - Python
-
-  - trashcan_ui
-    - 安徽省工创赛垃圾分类赛道,前端部分代码
-    - competition, frontend, raspberrypi
-    - Python
 	
   - dian_sai
     - 2025年全国大学生电子设计竞赛（C题：形状识别）
     - nuedc, opencv-python, overlap, shape-detection
     - Python
-
 
   - math-haidian
     - 统计建模省赛，海淀区极端降雨下，老年人服务网络韧性
@@ -81,6 +75,11 @@
   - math_final
     - 2025数学建模A题国赛复评，NIPT的时点选择与胎儿的异常判定
     - competition, math-modeling
+    - Python
+
+  - trashcan_ui
+    - 安徽省工创赛垃圾分类赛道,前端部分代码
+    - competition, frontend, raspberrypi
     - Python
 
   - math_campus

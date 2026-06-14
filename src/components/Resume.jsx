@@ -25,17 +25,28 @@ function Resume() {
       <section id="education" className="section fade-in">
         <h2 className="section-title">教育背景</h2>
         <div className="section-content">
-          <div className="row">
+          <div className="row timeline-row">
             <div className="row-main">
-              <strong>合肥工业大学（双一流、211）</strong> (2023.09 -- 2027.06)<br/>
-              计算机与信息学院 / 智能科学与技术 / 本科在读 (2024.09 -- 2027.06)<br/>
-              机械工程学院 / 机械工程 / 大一 (2023.09 -- 2024.06)
+              <strong>合肥工业大学（双一流、211）</strong>
+              <div className="education-meta">
+                <div className="education-meta-row">
+                  <span>计算机与信息学院</span>
+                  <span>智能科学与技术</span>
+                  <span>本科在读</span>
+                </div>
+                <div className="education-meta-row">
+                  <span>机械工程学院</span>
+                  <span>机械工程</span>
+                  <span>大一</span>
+                </div>
+              </div>
             </div>
+            <span className="timeline-date">2023.09 -- 2027.06</span>
           </div>
           <p className="details">
             GPA：3.54 / 4.3<br/>
-            专业排名：31 / 149（21%）<br/>
-            CET-6：643 / CET-4：610
+            排名：31 / 149（21%）<br/>
+            六级：643 分
           </p>
         </div>
       </section>
@@ -44,10 +55,11 @@ function Resume() {
       <section id="experience" className="section fade-in">
         <h2 className="section-title">实验室经历</h2>
         <div className="section-content">
-          <div className="row">
+          <div className="row timeline-row">
             <div className="row-main">
-              <strong>工程素质训练中心</strong> — 智能机器人实验室 · 视觉组 (2024.03 -- 至今)
+              <strong>工程素质训练中心</strong> — 智能机器人实验室 · 视觉组
             </div>
+            <span className="timeline-date">2024.03 -- 至今</span>
           </div>
           <ul className="list">
             <li>参与机器人视觉和电控开发，和机械、电气等跨专业同学合作</li>
@@ -63,12 +75,12 @@ function Resume() {
         <div className="section-content">
           <div className="project-item">
             <div className="project-header">
-              <h3 className="project-name">穿梭课堂——多Agent协同智慧教育AI系统</h3>
+              <h3 className="project-name">多Agent角色扮演和工作流平台</h3>
               <span className="project-date">2025.05 - 2026.05</span>
             </div>
-            <p className="project-desc">基于Go语言并发与Qwen2.5微调的智慧教育工作流框架，实现真人行为模拟与大小模型协同。</p>
+            <p className="project-desc">基于Go语言并发think-speak流水线和倒排记忆，模拟真人行为。以及用户可快速自定义的工作流平台。</p>
             <div className="project-tags">
-              <span>Agent</span><span>工作流</span><span>LLM微调</span><span>并发控制</span>
+              <span>多Agent</span><span>工作流</span><span>并发控制</span>
             </div>
           </div>
           <div className="project-item">
@@ -76,9 +88,9 @@ function Resume() {
               <h3 className="project-name">化学实验操作自动化打分系统</h3>
               <span className="project-date">2024.11 - 2025.05</span>
             </div>
-            <p className="project-desc">针对透明仪器特化的二阶段检测与关键点识别，结合LSTM动作分类与XGBoost实现实时自动化评分，已部署于RK3588。</p>
+            <p className="project-desc">针对透明仪器特化的二阶段检测与关键点识别，结合LSTM分类与XGBoost实现实时自动化评分。</p>
             <div className="project-tags">
-              <span>关键点识别</span><span>LSTM</span><span>XGBoost</span><span>端侧部署</span>
+              <span>关键点检测</span><span>LSTM</span><span>XGBoost</span>
             </div>
           </div>
           <div className="project-item">
@@ -86,7 +98,7 @@ function Resume() {
               <h3 className="project-name">智能生活垃圾分类垃圾桶</h3>
               <span className="project-date">2024.07 - 2025.04</span>
             </div>
-            <p className="project-desc">自建数据集训练轻量模型，结合树莓派与Arduino实现舵机控制与倾倒机械结构的自动垃圾分类。</p>
+            <p className="project-desc">自建数据集训练轻量模型，结合树莓派与Arduino实现控制的自动垃圾分类桶。</p>
             <div className="project-tags">
               <span>硬件电控</span><span>树莓派</span><span>Arduino</span><span>垃圾分类</span>
             </div>
@@ -156,11 +168,11 @@ function Resume() {
             <tbody>
               <tr>
                 <td className="skill-label">开发语言</td>
-                <td>Python（深度学习）、C/C++（嵌入式开发）、Go（后端开发）</td>
+                <td>Python（深度学习）、C/C++（嵌入式）、Go（后端）</td>
               </tr>
               <tr>
                 <td className="skill-label">AI 框架</td>
-                <td>PyTorch、ONNX Runtime</td>
+                <td>PyTorch、ONNX</td>
               </tr>
               <tr>
                 <td className="skill-label">机械设计</td>

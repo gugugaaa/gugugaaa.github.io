@@ -8,6 +8,7 @@ function Gallery() {
   const [columns, setColumns] = useState(4);
 
   const openLightbox = (img) => {
+    if (img.type === 'spacer') return;
     setSelectedImage(img);
     document.body.style.overflow = 'hidden';
   };
@@ -54,18 +55,31 @@ function Gallery() {
         <div className="masonry">
           {columnWrappers.map((colItems, colIndex) => (
             <div key={colIndex} className="masonry-column">
-              {colItems.map((item, itemIndex) => (
-                <div 
-                  key={`${id}-${colIndex}-${itemIndex}`} 
-                  className="masonry-item" 
-                  onClick={() => openLightbox(item)}
-                >
-                  <img src={item.url} alt={item.title || '照片'} loading="lazy" />
-                  {item.title && (
-                    <div className="caption">{item.title}</div>
-                  )}
-                </div>
-              ))}
+              {colItems.map((item, itemIndex) => {
+                if (item.type === 'spacer') {
+                  return (
+                    <div
+                      key={`${id}-spacer-${colIndex}-${itemIndex}`}
+                      className="masonry-spacer"
+                      style={{ height: item.height || 120 }}
+                      aria-hidden="true"
+                    />
+                  );
+                }
+
+                return (
+                  <div
+                    key={`${id}-${colIndex}-${itemIndex}`}
+                    className="masonry-item"
+                    onClick={() => openLightbox(item)}
+                  >
+                    <img src={item.url} alt={item.title || '照片'} loading="lazy" />
+                    {item.title && (
+                      <div className="caption">{item.title}</div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           ))}
         </div>

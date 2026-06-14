@@ -7,6 +7,7 @@ import './Projects.css';
 function Projects() {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [expandedGroups, setExpandedGroups] = useState({});
 
   useEffect(() => {
     async function loadProjects() {
@@ -55,33 +56,65 @@ function Projects() {
   return (
     <Layout sidebarContent={sidebarContent}>
       <div className="projects-container">
-        {groupedProjects.map(group => (
-          <div className="project-group" id={group.key} key={group.key}>
-            <h2 className="project-group-title">{group.label}</h2>
-            <div className="projects-list">
-              {group.items.map(project => (
-                <Link to={`/projects/${project.slug}`} key={project.slug} className="project-card">
-                  <div className="project-card-header">
-                    <h2 className="project-card-title">{project.title}</h2>
-                    <span className="project-card-meta">{project.language}</span>
-                  </div>
-                  <p className="project-card-desc">{project.description}</p>
-                  {project.topics.length > 0 && (
-                    <div className="project-card-tags">
-                      {project.topics.map(topic => (
-                        <span key={topic} className="project-tag">{topic}</span>
-                      ))}
+        {groupedProjects.map(group => {
+          const isExpanded = expandedGroups[group.key];
+          const visibleItems = isExpanded ? group.items : group.items.slice(0, 3);
+
+          return (
+            <div className="project-group" id={group.key} key={group.key}>
+              <h2 className="project-group-title">{group.label}</h2>
+              <div className="projects-list">
+                {visibleItems.map(project => (
+                  <Link
+                    to={`/projects/${project.slug}`}
+                    key={project.slug}
+                    className="project-card"
+                    data-category={project.categoryKey || 'other'}
+                  >
+                    <div className="project-card-header">
+                      <h2 className="project-card-title">{project.title}</h2>
+                      <span className="project-card-meta">{project.language}</span>
                     </div>
-                  )}
-                </Link>
-              ))}
+                    <p className="project-card-desc">{project.description}</p>
+                    {project.topics.length > 0 && (
+                      <div className="project-card-tags">
+                        {project.topics.map(topic => (
+                          <span key={topic} className="project-tag">{topic}</span>
+                        ))}
+                      </div>
+                    )}
+                  </Link>
+                ))}
+              </div>
+              {group.items.length > 3 && (
+                <button
+                  type="button"
+                  className="project-toggle"
+                  onClick={() => setExpandedGroups(prev => ({
+                    ...prev,
+                    [group.key]: !prev[group.key],
+                  }))}
+                  aria-expanded={Boolean(isExpanded)}
+                >
+                  <svg
+                    className="project-toggle-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d={isExpanded ? 'M7.5 14.5 12 10l4.5 4.5' : 'M7.5 9.5 12 14l4.5-4.5'} />
+                  </svg>
+                  <span className="project-toggle-text">
+                    {isExpanded ? '折叠' : '展开'}
+                  </span>
+                </button>
+              )}
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </Layout>
   );
 }
 
 export default Projects;
-

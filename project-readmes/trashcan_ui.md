@@ -1,61 +1,40 @@
-# 垃圾检测系统
+# trashcan_ui
 
-这是一个基于 YOLOv8 的垃圾检测系统，包含 Flask 后端和 React 前端。
+一个兼容 YOLO 和自定义模型的垃圾检测系统，包含 Flask 后端和 React 前端。
+这是对初赛版本的前端改进，核心逻辑还在[原版](https://github.com/gugugaaa/Trash-can-Can)
 
-## 功能特点
+## 效果
 
-- 实时垃圾检测与分类
-- 美观的用户界面
-- 多摄像头支持
-- 开始/停止检测控制
+搭配树莓派的竖屏比较舒服
+
+<img src="https://i.ibb.co/0pxct1hw/0-UI.jpg" height=300>
 
 ## 安装与运行
 
 ### 后端
 
-1. 安装依赖：
-   ```
-   pip install -r requirements.txt
-   ```
-
-2. 运行后端：
-   ```
-   python app.py
-   ```
+```python
+pip install -r requirements.txt
+python app.py
+```
 
 ### 前端
 
-1. 进入前端目录：
-   ```
-   cd frontend
-   ```
-
-2. 安装依赖：
-   ```
-   npm install
-   ```
-
-3. 开发环境运行：
-   ```
-   npm start
-   ```
-
-4. 构建生产版本：
-   ```
-   npm run build
-   ```
+```bash
+cd frontend
+npm install
+npm start
+```
 
 ### 注意事项
 
-如果在 Windows PowerShell 中运行 npm 命令时遇到执行策略错误，请先运行以下命令临时允许脚本执行：
+如果在 Windows PowerShell 中运行 npm 命令时遇到执行策略错误：
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
 
 然后再尝试运行 npm 命令。此设置仅对当前 PowerShell 会话有效。
-
-或者，您可以使用命令提示符(CMD)来代替 PowerShell 运行 npm 命令，这样就不会遇到执行策略问题。
 
 ## 使用方法
 
@@ -68,7 +47,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 - Python 3.8+
 - Node.js 14+
-- 摄像头或视频设备
+- 摄像头
 
 
 ## 效果预览

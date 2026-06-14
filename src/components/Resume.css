@@ -30,9 +30,39 @@
   margin-bottom: 8px;
 }
 
+.timeline-row {
+  align-items: flex-start;
+  gap: 16px;
+}
+
 .row-main {
+  flex: 1;
   font-size: 1.05rem;
   line-height: 1.6;
+}
+
+.education-meta {
+  display: grid;
+  grid-template-columns: max-content max-content max-content;
+  gap: 8px 18px;
+  margin-top: 6px;
+}
+
+.education-meta-row {
+  display: contents;
+}
+
+.education-meta-row span {
+  display: block;
+  text-align: left;
+}
+
+.timeline-date {
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  color: var(--secondary-text);
+  white-space: nowrap;
+  margin-top: 2px;
 }
 
 .details {

@@ -23,6 +23,23 @@ function resolveRepoUrl(value, baseUrl) {
   return new URL(value.replace(/^\.\//, ''), baseUrl).href;
 }
 
+function ProjectLink({ label, href }) {
+  const isKaggle = /kaggle/i.test(label || href || '');
+
+  return (
+    <a className={`project-link ${isKaggle ? 'project-link--kaggle' : 'project-link--github'}`} href={href} target="_blank" rel="noreferrer">
+      {isKaggle ? (
+        <span className="project-link__icon project-link__icon--kaggle" aria-hidden="true">K</span>
+      ) : (
+        <svg className="project-link__icon" aria-hidden="true" viewBox="0 0 19 19" focusable="false">
+          <use href="/icons.svg#github-icon" />
+        </svg>
+      )}
+      <span>{label}</span>
+    </a>
+  );
+}
+
 function ProjectPost() {
   const { slug } = useParams();
   const [project, setProject] = useState(null);
@@ -127,7 +144,7 @@ function ProjectPost() {
           <Link to="/projects" className="back-link">← 返回项目列表</Link>
           <div className="project-post-header">
             <h1 className="project-post-title">{project.title}</h1>
-            <a className="github-link" href={project.linkUrl}>{project.linkLabel}</a>
+            <ProjectLink label={project.linkLabel} href={project.linkUrl} />
           </div>
           <p className="project-post-desc">{project.description}</p>
           {project.topics.length > 0 && (

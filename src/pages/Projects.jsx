@@ -58,7 +58,7 @@ function Projects() {
       <div className="projects-container">
         {groupedProjects.map(group => {
           const isExpanded = expandedGroups[group.key];
-          const visibleItems = isExpanded ? group.items : group.items.slice(0, 3);
+          const visibleItems = isExpanded ? group.items : group.items.slice(0, 4);
 
           return (
             <div className="project-group" id={group.key} key={group.key}>
@@ -86,7 +86,7 @@ function Projects() {
                   </Link>
                 ))}
               </div>
-              {group.items.length > 3 && (
+              {group.items.length > 4 && (
                 <button
                   type="button"
                   className="project-toggle"

@@ -52,7 +52,13 @@ function ProjectPost() {
       if (fetchedProject) {
         const headings = [];
         const lines = fetchedProject.content.split('\n');
+        let inCodeBlock = false;
         lines.forEach(line => {
+          if (line.trim().startsWith('```')) {
+            inCodeBlock = !inCodeBlock;
+            return;
+          }
+          if (inCodeBlock) return;
           const trimmedLine = line.trim();
           const match = trimmedLine.match(/^(#{1,6})\s+(.+)$/);
           if (match) {

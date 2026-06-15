@@ -1,5 +1,9 @@
 - 代码
-
+  - rp-agents
+    - 多Agent流水线的角色扮演平台
+    - roleplay, multi-agent, concurency
+    - Golang
+	
   - smart_education
     - 多Agent工作流验证版本
     - llm, multi-agent, workflow-engine

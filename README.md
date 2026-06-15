@@ -1,16 +1,29 @@
-# React + Vite
+# gugugaaa.github.io
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+个人主页，基于 React + Vite 构建。
 
-Currently, two official plugins are available:
+## 开发
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev        # 启动开发服务器
+```
 
-## React Compiler
+## 构建
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run build      # 常规构建（输出到 dist/）
+npm run preview    # 预览构建结果
+```
 
-## Expanding the ESLint configuration
+## 导出单文件
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+把整个网站打包成一个自包含的 HTML 文件，可以直接用浏览器打开，不需要服务器。
+
+```bash
+npm run export     # 输出到 dist/index.html
+```
+
+把 `dist/index.html` 发给对方，双击打开即可。所有 JS、CSS、文章内容都已内联。
+
+> 已知局限：头像、Gallery 图片、GitHub/Kaggle 等外部链接在没有网络时会失效，这是预期行为。

@@ -32,21 +32,23 @@ function Resume() {
                 <div className="education-meta-row">
                   <span>计算机与信息学院</span>
                   <span>智能科学与技术</span>
-                  <span>本科在读</span>
+                  <span>2024.09 -- 2027.06</span>
+                  <span>大二-大三</span>
                 </div>
                 <div className="education-meta-row">
                   <span>机械工程学院</span>
                   <span>机械工程</span>
+                  <span>2023.09 -- 2024.06</span>
                   <span>大一</span>
                 </div>
               </div>
             </div>
-            <span className="timeline-date">2023.09 -- 2027.06</span>
+            <span className="timeline-date">在读</span>
           </div>
           <p className="details">
-            GPA：3.54 / 4.3<br/>
-            排名：31 / 149（21%）<br/>
-            六级：643 分
+            GPA：3.59 / 4.3<br/>
+            排名：27 / 149（19%）<br/>
+            CET-6：643 / CET-4：610
           </p>
         </div>
       </section>
@@ -62,8 +64,8 @@ function Resume() {
             <span className="timeline-date">2024.03 -- 至今</span>
           </div>
           <ul className="list">
-            <li>参与机器人视觉和电控开发，和机械、电气等跨专业同学合作</li>
-            <li>实验室骨干，承担新生培训（60人）与招募（10人），主讲 OpenCV 课程</li>
+            <li>负责视觉和电控开发，和机械、电气等跨专业同学协作</li>
+            <li>社团骨干，负责新生培训（45人）与招募（10人），主讲 OpenCV 课程</li>
             <li>“材料科学科研自动化计划”入驻工大学子创客空间 (2025.06)</li>
           </ul>
         </div>
@@ -75,42 +77,42 @@ function Resume() {
         <div className="section-content">
           <div className="project-item">
             <div className="project-header">
-              <h3 className="project-name">多Agent角色扮演和工作流平台</h3>
+              <h3 className="project-name">多Agent角色扮演、工作流平台</h3>
               <span className="project-date">2025.05 - 2026.05</span>
             </div>
-            <p className="project-desc">基于Go语言并发think-speak流水线和倒排记忆，模拟真人行为。以及用户可快速自定义的工作流平台。</p>
+            <p className="project-desc">Go 版多 Agent 工作流与 RP 平台，支持自定义流程、主持调度和 TUI/WebUI。</p>
             <div className="project-tags">
-              <span>多Agent</span><span>工作流</span><span>并发控制</span>
+              <span>多Agent</span><span>工作流</span><span>Go</span>
             </div>
           </div>
           <div className="project-item">
             <div className="project-header">
-              <h3 className="project-name">化学实验操作自动化打分系统</h3>
+              <h3 className="project-name">化学实验操作打分</h3>
               <span className="project-date">2024.11 - 2025.05</span>
             </div>
-            <p className="project-desc">针对透明仪器特化的二阶段检测与关键点识别，结合LSTM分类与XGBoost实现实时自动化评分。</p>
+            <p className="project-desc">面向透明仪器的检测-关键点-评分流程，结合 LSTM 和 XGBoost 实时打分。</p>
             <div className="project-tags">
-              <span>关键点检测</span><span>LSTM</span><span>XGBoost</span>
+              <span>化学实验</span><span>关键点</span><span>评分</span>
             </div>
           </div>
           <div className="project-item">
             <div className="project-header">
-              <h3 className="project-name">智能生活垃圾分类垃圾桶</h3>
+              <h3 className="project-name">垃圾分类垃圾桶</h3>
               <span className="project-date">2024.07 - 2025.04</span>
             </div>
-            <p className="project-desc">自建数据集训练轻量模型，结合树莓派与Arduino实现控制的自动垃圾分类桶。</p>
+            <p className="project-desc">自建数据集和轻量模型驱动的垃圾分类装置，联动树莓派、Arduino 和舵机控制。</p>
             <div className="project-tags">
-              <span>硬件电控</span><span>树莓派</span><span>Arduino</span><span>垃圾分类</span>
+              <span>垃圾分类</span><span>树莓派</span><span>电控</span>
             </div>
           </div>
           <div className="project-item">
             <div className="project-header">
-              <h3 className="project-name">基于RGB与深度图像融合的电塔机械缺陷检测系统</h3>
+              <h3 className="project-name">电塔机械缺陷检测</h3>
               <span className="project-date">2025.07 - 2026.04</span>
             </div>
-            <p className="project-desc">融合RGB与MiDaS深度特征，合成像素级缺陷数据集，实现高压电塔机械缺陷的精准识别与定位。</p>
+            <p className="project-desc">融合 RGB 与深度特征，合成缺陷样本并实现像素级定位。</p>
             <div className="project-tags">
-              <span>特征融合</span><span>数据合成</span><span>缺陷检测</span><span>发明专利</span>
+              <span>缺陷检测</span><span>特征融合</span><span>专利</span>
             </div>
           </div>
         </div>
@@ -123,7 +125,7 @@ function Resume() {
           <div className="subsection">
             <h3>学术专利</h3>
             <div className="row">
-              <div className="row-main">发明专利：《基于RGB与深度图像融合的电塔机械缺陷检测方法》（第三发明人） (2026.5 授权)</div>
+              <div className="row-main">发明专利：《基于RGB与深度图像融合的电塔机械缺陷检测方法》（第三发明人，2026.5 授权）</div>
             </div>
           </div>
 
@@ -177,11 +179,11 @@ function Resume() {
               </tr>
               <tr>
                 <td className="skill-label">机械设计</td>
-                <td>SOLIDWORKS、Inventor（建模 / 仿真 / 渲染）</td>
+                <td>SOLIDWORKS、Inventor</td>
               </tr>
               <tr>
                 <td className="skill-label">英语能力</td>
-                <td>CET-6 643 分，能流畅阅读英文文献和口语交流翻译</td>
+                <td>CET-6 643 分，能阅读英文文献并进行口语交流</td>
               </tr>
             </tbody>
           </table>
@@ -192,7 +194,7 @@ function Resume() {
       <section id="evaluation" className="section fade-in">
         <h2 className="section-title">自我评价</h2>
         <div className="section-content">
-          <p className="evaluation">本科期间积极参与科研与学科竞赛，多次担任项目负责人，从机械工程转专业到智能科技，擅长跨专业协作。技术栈覆盖计算机视觉、深度学习、嵌入式与 Web 开发，能独立完成从算法设计到系统部署的完整流程。希望进一步深耕多模态和深度学习方向。</p>
+          <p className="evaluation">本科期间持续参与科研与竞赛，具备跨专业协作和项目落地能力，能独立完成从算法到部署的完整流程，后续希望继续深耕多模态与深度学习方向。</p>
         </div>
       </section>
       

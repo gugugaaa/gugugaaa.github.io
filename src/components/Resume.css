@@ -43,7 +43,7 @@
 
 .education-meta {
   display: grid;
-  grid-template-columns: max-content max-content max-content;
+  grid-template-columns: max-content max-content max-content max-content;
   gap: 8px 18px;
   margin-top: 6px;
 }

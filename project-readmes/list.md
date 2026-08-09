@@ -1,17 +1,17 @@
 - 代码
   - rp-agents
-    - 多Agent流水线的角色扮演平台
-    - roleplay, multi-agent, concurency
+    - Go 版多 Agent 工作流与 RP 平台
+    - multi-agent, workflow, go
     - Golang
 	
   - smart_education
-    - 多Agent工作流验证版本
-    - llm, multi-agent, workflow-engine
+    - 多 Agent 工作流验证版
+    - llm, workflow, multi-agent
     - Python
 
   - Chem_Lab_detect
-    - 为化学实验仪器和操作实时检测和评分
-    - chemistry, lab, action-score
+    - 化学实验操作检测与评分
+    - chemistry, action-score, keypoints
     - Python
 
   - tgbot
@@ -41,8 +41,8 @@
 
 - 数据集
   - trash-sort
-    - 安徽省 工创赛 垃圾分类 数据集 2000张图片 目标检测
-    - image, environment, object-detection
+    - 垃圾分类目标检测数据集
+    - object-detection, garbage-sorting
     - Dataset
 
   - cylinder-landmark-json
@@ -62,13 +62,13 @@
 
 - 竞赛
   - Trash-can-Can
-    - 安徽省工创赛垃圾分类赛道,视觉和电控部分代码
-    - competition, raspberry-pi, trash-sorting, yolo11
+    - 安徽省工创赛垃圾分类赛道代码
+    - competition, trash-sorting, raspberry-pi
     - Python
 	
   - dian_sai
-    - 2025年全国大学生电子设计竞赛（C题：形状识别）
-    - nuedc, opencv-python, overlap, shape-detection
+    - 2025 年全国大学生电子设计竞赛 C 题
+    - nuedc, opencv, shape-detection
     - Python
 
   - math-haidian

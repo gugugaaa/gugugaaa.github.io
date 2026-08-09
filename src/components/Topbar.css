@@ -23,6 +23,8 @@
   list-style: none;
   display: flex;
   gap: 15px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .topbar-nav .nav-link {
@@ -44,4 +46,24 @@
   color: var(--accent-color);
   background-color: var(--hover-bg);
   font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    height: auto;
+    min-height: var(--topbar-height);
+    padding: 10px 16px;
+    align-items: flex-start;
+    gap: 10px;
+    flex-direction: column;
+  }
+
+  .topbar-nav ul {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .topbar-nav .nav-link {
+    padding: 5px 10px;
+  }
 }

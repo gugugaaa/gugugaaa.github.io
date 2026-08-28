@@ -139,3 +139,9 @@
   max-width: 100%;
   border-radius: 8px;
 }
+
+.markdown-body .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}

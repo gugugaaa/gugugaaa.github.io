@@ -1,9 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import ReactMarkdown from 'react-markdown';
-import remarkBreaks from 'remark-breaks';
 import { getPost } from '../utils/posts';
-import { markdownRemarkPlugins, markdownRehypePlugins, MermaidBlock } from '../utils/markdownMermaid';
+import MarkdownRenderer from '../components/MarkdownRenderer';
 import Layout from '../components/Layout';
 import './BlogPost.css';
 
@@ -66,46 +64,6 @@ function BlogPost() {
     );
   }
 
-  const getText = (children) => {
-    let text = '';
-    React.Children.forEach(children, child => {
-      if (typeof child === 'string') {
-        text += child;
-      } else if (child && child.props && child.props.children) {
-        text += getText(child.props.children);
-      }
-    });
-    return text;
-  };
-
-  const components = {
-    h1: ({node, children, ...props}) => {
-      const id = getText(children).toLowerCase().replace(/\s+/g, '-') || '';
-      return <h1 id={id} {...props}>{children}</h1>;
-    },
-    h2: ({node, children, ...props}) => {
-      const id = getText(children).toLowerCase().replace(/\s+/g, '-') || '';
-      return <h2 id={id} {...props}>{children}</h2>;
-    },
-    h3: ({node, children, ...props}) => {
-      const id = getText(children).toLowerCase().replace(/\s+/g, '-') || '';
-      return <h3 id={id} {...props}>{children}</h3>;
-    },
-    h4: ({node, children, ...props}) => {
-      const id = getText(children).toLowerCase().replace(/\s+/g, '-') || '';
-      return <h4 id={id} {...props}>{children}</h4>;
-    },
-    h5: ({node, children, ...props}) => {
-      const id = getText(children).toLowerCase().replace(/\s+/g, '-') || '';
-      return <h5 id={id} {...props}>{children}</h5>;
-    },
-    h6: ({node, children, ...props}) => {
-      const id = getText(children).toLowerCase().replace(/\s+/g, '-') || '';
-      return <h6 id={id} {...props}>{children}</h6>;
-    },
-    MermaidBlock,
-  };
-
   const sidebarContent = (
     <nav className="sidebar-nav">
       <ul style={{ paddingLeft: 0, listStyle: 'none' }}>
@@ -143,9 +101,7 @@ function BlogPost() {
               </div>
             )}
             <div className="markdown-body">
-              <ReactMarkdown remarkPlugins={[remarkBreaks, ...markdownRemarkPlugins]} rehypePlugins={markdownRehypePlugins} components={components}>
-                {post.content}
-              </ReactMarkdown>
+              <MarkdownRenderer content={post.content} />
             </div>
           </div>
         </div>

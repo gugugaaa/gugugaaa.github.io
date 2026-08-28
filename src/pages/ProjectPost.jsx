@@ -1,10 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import ReactMarkdown from 'react-markdown';
-import remarkBreaks from 'remark-breaks';
 import Layout from '../components/Layout';
 import { getProject } from '../utils/projects';
-import { markdownRemarkPlugins, markdownRehypePlugins, MermaidBlock } from '../utils/markdownMermaid';
+import MarkdownRenderer from '../components/MarkdownRenderer';
 import './ProjectPost.css';
 
 function isAbsoluteUrl(value) {
@@ -99,36 +97,15 @@ function ProjectPost() {
     );
   }
 
-  const getText = (children) => {
-    let text = '';
-    React.Children.forEach(children, child => {
-      if (typeof child === 'string') {
-        text += child;
-      } else if (child && child.props && child.props.children) {
-        text += getText(child.props.children);
-      }
-    });
-    return text;
-  };
-
-  const headingId = (children) => getText(children).toLowerCase().replace(/\s+/g, '-') || '';
-
   const components = {
-    img: ({ node, src, alt, ...props }) => (
+    img: ({ src, alt, ...props }) => (
       <img src={resolveRepoUrl(src, project.rawBaseUrl)} alt={alt || ''} {...props} />
     ),
-    a: ({ node, href, children, ...props }) => (
+    a: ({ href, children, ...props }) => (
       <a href={resolveRepoUrl(href, project.blobBaseUrl)} {...props}>
         {children}
       </a>
     ),
-    h1: ({node, children, ...props}) => <h1 id={headingId(children)} {...props}>{children}</h1>,
-    h2: ({node, children, ...props}) => <h2 id={headingId(children)} {...props}>{children}</h2>,
-    h3: ({node, children, ...props}) => <h3 id={headingId(children)} {...props}>{children}</h3>,
-    h4: ({node, children, ...props}) => <h4 id={headingId(children)} {...props}>{children}</h4>,
-    h5: ({node, children, ...props}) => <h5 id={headingId(children)} {...props}>{children}</h5>,
-    h6: ({node, children, ...props}) => <h6 id={headingId(children)} {...props}>{children}</h6>,
-    MermaidBlock,
   };
 
   const sidebarContent = (
@@ -161,9 +138,7 @@ function ProjectPost() {
             </div>
           )}
           <div className="markdown-body">
-            <ReactMarkdown remarkPlugins={[remarkBreaks, ...markdownRemarkPlugins]} rehypePlugins={markdownRehypePlugins} components={components}>
-              {project.content}
-            </ReactMarkdown>
+            <MarkdownRenderer content={project.content} components={components} />
           </div>
         </div>
       </div>

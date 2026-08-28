@@ -192,6 +192,12 @@
   font-weight: 600;
 }
 
+.project-post-content .markdown-body .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
 @media (max-width: 640px) {
   .project-post-header {
     display: block;

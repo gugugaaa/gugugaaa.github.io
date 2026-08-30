@@ -22,6 +22,10 @@ async function getAllGists() {
   }
 }
 
+async function getGist(id) {
+  return github(`https://api.github.com/gists/${encodeURIComponent(id)}`);
+}
+
 async function readState() {
   if (!existsSync(statePath)) {
     const postNames = await readdir(postsDir).catch(() => []);
@@ -68,7 +72,8 @@ async function main() {
 
   for (const gist of gists) {
     if (seen.has(gist.id)) continue;
-    const entries = Object.values(gist.files || {});
+    const detailedGist = await getGist(gist.id);
+    const entries = Object.values(detailedGist.files || {});
     if (entries.length !== 1) { console.warn(`Skipping ${gist.id}: expected one file`); seen.add(gist.id); continue; }
     const file = entries[0];
     const baseName = path.basename(file.filename || 'gist');
@@ -77,7 +82,7 @@ async function main() {
     if (!content || !title) { console.warn(`Skipping ${gist.id}: file content unavailable`); continue; }
     const tags = await tagsFor(content);
     if (!tags) { console.warn(`Leaving ${gist.id} unmarked for the next run`); continue; }
-    const output = `---\ntitle: ${yamlQuote(title)}\ndate: ${new Date(gist.created_at).toISOString()}\ntags:\n${tags.map((tag) => `  - ${yamlQuote(tag)}`).join('\n')}\n---\n\n${content.trim()}\n`;
+    const output = `---\ntitle: ${yamlQuote(title)}\ndate: ${new Date(detailedGist.created_at).toISOString()}\ntags:\n${tags.map((tag) => `  - ${yamlQuote(tag)}`).join('\n')}\n---\n\n${content.trim()}\n`;
     await writeFile(path.join(postsDir, `${gist.id}_${title}.md`), output, 'utf8');
     seen.add(gist.id);
     created += 1;

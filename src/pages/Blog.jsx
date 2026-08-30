@@ -267,7 +267,7 @@ function Blog() {
       <div className="blog-container">
         <div className="blog-hero" id="search-results">
           <label className="blog-search" htmlFor="blog-search-input">
-            <span className="blog-search-label">搜索</span>
+            <span className="blog-search-label">🔍</span>
             <input
               id="blog-search-input"
               className="blog-search-input"

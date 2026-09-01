@@ -7,10 +7,10 @@ function Sidebar({ children }) {
       <div className="sidebar-profile">
         <div className="sidebar-avatar">
           <div className="sidebar-avatar">
-            <img src="https://i.ibb.co/3yB8gMYr/image.jpg" alt="头像" className="avatar-placeholder" />
+            <img src="https://i.ibb.co/h1KJ1btn/r18.jpg" alt="头像" className="avatar-placeholder" />
           </div>
         </div>
-        <h1 className="sidebar-name">熊立言</h1>
+        <h1 className="sidebar-name">xxly</h1>
         <p className="sidebar-subtitle">2005.01</p>
       </div>
       

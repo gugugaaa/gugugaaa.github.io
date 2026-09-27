@@ -36,13 +36,13 @@ async function readState() {
 }
 
 async function tagsFor(content) {
-  const models = ['qwen/qwen3.8-27b', 'qwen/qwen3.6-27b'];
+  const models = ['Qwen/Qwen3.8-27B', 'Qwen/Qwen3.6-27B'];
   const prompt = `Choose 2 concise, specific topic tags for this note. Use 3 only when genuinely necessary. Avoid generic or promotional tags such as Note, Misc, Knowledge, AI, Technology, Tips, or Blog. Return ONLY a JSON array of 2 or 3 short English tags, with no markdown or explanation.\n\n${content.slice(0, 12000)}`;
   for (let i = 0; i < models.length; i += 1) {
     try {
-      const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      const response = await fetch('https://api.inference.wandb.ai/v1/chat/completions', {
         method: 'POST',
-        headers: { Authorization: `Bearer ${process.env.GROQ_API_KEY}`, 'Content-Type': 'application/json' },
+        headers: { Authorization: `Bearer ${process.env.WANDB_API_KEY}`, 'Content-Type': 'application/json' },
         signal: AbortSignal.timeout(30_000),
         body: JSON.stringify({ model: models[i], reasoning_effort: 'none', temperature: 0.2, messages: [{ role: 'user', content: prompt }] }),
       });
@@ -64,7 +64,7 @@ function yamlQuote(value) {
 }
 
 async function main() {
-  if (!process.env.GROQ_API_KEY) throw new Error('GROQ_API_KEY is not configured');
+  if (!process.env.WANDB_API_KEY) throw new Error('WANDB_API_KEY is not configured');
   await mkdir(postsDir, { recursive: true });
   const state = await readState();
   const seen = new Set(state.seen || []);

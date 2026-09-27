@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkBreaks from 'remark-breaks';
+import { D2 } from '@d2lang/d2';
 import { markdownRemarkPlugins, markdownRehypePlugins, MermaidBlock } from '../utils/markdownMermaid';
 
 function getText(children) {
@@ -20,10 +21,61 @@ function heading(level) {
   };
 }
 
+function D2Block({ source }) {
+  const [svg, setSvg] = React.useState('');
+  const [error, setError] = React.useState('');
+
+  React.useEffect(() => {
+    let active = true;
+    const d2 = new D2();
+
+    async function render() {
+      try {
+        const result = await d2.compile(source);
+        const output = await d2.render(result.diagram, {
+          ...result.renderOptions,
+          noXMLTag: true,
+        });
+        if (active) {
+          setSvg(output);
+          setError('');
+        }
+      } catch (renderError) {
+        if (active) setError(renderError.message || String(renderError));
+      }
+    }
+
+    render();
+    return () => {
+      active = false;
+      d2.dispose();
+    };
+  }, [source]);
+
+  if (error) return <pre><code>{error}</code></pre>;
+  return <div className="d2-diagram" dangerouslySetInnerHTML={{ __html: svg }} />;
+}
+
+function CodeBlock({ children, className, ...props }) {
+  const language = className?.match(/language-(\w+)/)?.[1];
+  if (language === 'd2' || language === 'd2lang') {
+    return <D2Block source={String(children).replace(/\n$/, '')} />;
+  }
+  return <code className={className} {...props}>{children}</code>;
+}
+
+function MarkdownPre({ children, ...props }) {
+  const child = React.Children.only(children);
+  if (child?.type === D2Block) return child;
+  return <pre {...props}>{children}</pre>;
+}
+
 const baseComponents = {
   h1: heading(1), h2: heading(2), h3: heading(3),
   h4: heading(4), h5: heading(5), h6: heading(6),
   MermaidBlock,
+  code: CodeBlock,
+  pre: MarkdownPre,
 };
 
 function normalizeHtmlImages(markdown) {

@@ -1,7 +1,6 @@
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkBreaks from 'remark-breaks';
-import { D2 } from '@d2lang/d2';
 import { markdownRemarkPlugins, markdownRehypePlugins, MermaidBlock } from '../utils/markdownMermaid';
 
 function getText(children) {
@@ -27,10 +26,13 @@ function D2Block({ source }) {
 
   React.useEffect(() => {
     let active = true;
-    const d2 = new D2();
+    let d2;
 
     async function render() {
       try {
+        const { D2 } = await import('@d2lang/d2');
+        if (!active) return;
+        d2 = new D2();
         const result = await d2.compile(source);
         const output = await d2.render(result.diagram, {
           ...result.renderOptions,
@@ -48,7 +50,7 @@ function D2Block({ source }) {
     render();
     return () => {
       active = false;
-      d2.dispose();
+      d2?.dispose();
     };
   }, [source]);
 

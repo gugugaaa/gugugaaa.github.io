@@ -110,7 +110,9 @@
 }
 
 .post-card {
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 24px;
   padding: 24px;
   border-radius: 12px;
   background: #fff;
@@ -118,6 +120,21 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   border: 1px solid var(--border-color, #eaeaea);
+}
+
+.post-card-meta,
+.post-card-body {
+  min-width: 0;
+}
+
+.post-card-meta {
+  align-self: start;
+}
+
+.post-card-title-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
 }
 
 .post-card--search {
@@ -138,7 +155,8 @@
   transition: color 0.2s ease;
 }
 
-.post-card:hover .post-card-title {
+.post-card:hover .post-card-title,
+.post-card-title-link:focus-visible .post-card-title {
   color: #0066cc;
 }
 
@@ -155,11 +173,82 @@
 }
 
 .post-card-snippet {
-  margin: 12px 0 14px;
+  margin: 0;
   color: var(--secondary-text, #666);
-  font-size: 0.95rem;
-  line-height: 1.7;
+  font-size: 0.9rem;
+  line-height: 1.6;
   white-space: pre-wrap;
+}
+
+.post-card-body--markdown {
+  color: var(--secondary-text, #666);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.post-card-body--markdown > :first-child {
+  margin-top: 0;
+}
+
+.post-card-body--markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.post-card-body--markdown p,
+.post-card-body--markdown ul,
+.post-card-body--markdown ol,
+.post-card-body--markdown blockquote,
+.post-card-body--markdown pre {
+  margin-top: 0;
+  margin-bottom: 0.65em;
+}
+
+.post-card-body--markdown ul,
+.post-card-body--markdown ol {
+  padding-left: 1.2em;
+}
+
+.post-card-body--markdown h1,
+.post-card-body--markdown h2,
+.post-card-body--markdown h3,
+.post-card-body--markdown h4,
+.post-card-body--markdown h5,
+.post-card-body--markdown h6 {
+  margin-top: 0;
+  margin-bottom: 0.45em;
+  color: var(--text-color, #333);
+  font-size: 1em;
+}
+
+.post-card-body--markdown a {
+  color: var(--accent-color, #0066cc);
+}
+
+.post-card-body--markdown code {
+  font-size: 0.9em;
+}
+
+.post-card-body--markdown pre,
+.post-card-body--markdown table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.post-card-body--markdown pre {
+  padding: 10px;
+}
+
+.post-card-body--markdown img,
+.post-card-body--markdown svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.post-card-body--markdown .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.15rem 0;
 }
 
 .post-tag {
@@ -231,6 +320,8 @@
   }
 
   .post-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
     padding: 20px;
   }
 }

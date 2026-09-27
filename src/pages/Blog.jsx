@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getPosts } from '../utils/posts';
 import Layout from '../components/Layout';
+import MarkdownRenderer from '../components/MarkdownRenderer';
 import './Blog.css';
 
 function mergeRanges(ranges) {
@@ -86,6 +87,11 @@ function buildSnippet(content, ranges, windowSize = 120) {
     prefix: snippetStart > 0,
     suffix: snippetEnd < content.length,
   };
+}
+
+function isShortPost(content) {
+  const nonEmptyLines = (content || '').split(/\r?\n/).filter(line => line.trim());
+  return nonEmptyLines.length > 0 && nonEmptyLines.length <= 4;
 }
 
 function tokenizeQuery(query) {
@@ -209,35 +215,56 @@ function Blog() {
   const renderPostCard = (post, prefix, options = {}) => {
     const titleRanges = options.titleRanges || [];
     const snippet = options.snippet || null;
-
-    return (
-      <Link to={`/blog/${post.slug}`} key={post.slug} className={`post-card ${options.className || ''}`.trim()}>
-        <h2 className="post-card-title">
-          {highlightRanges(post.title, titleRanges, `${prefix}-title-${post.slug}`)}
-        </h2>
-        {post.date && (
-          <div className="post-card-date">
-            {new Date(post.date).toLocaleDateString('zh-CN', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric'
-            })}
-          </div>
-        )}
-        {snippet && (
-          <p className="post-card-snippet">
-            {snippet.prefix ? '…' : ''}
-            {highlightRanges(snippet.text, snippet.ranges, `${prefix}-snippet-${post.slug}`)}
-            {snippet.suffix ? '…' : ''}
-          </p>
-        )}
-        {post.tags && post.tags.length > 0 && (
-          <div className="post-card-tags">
-            {post.tags.map(tag => <span key={tag} className="post-tag">{tag}</span>)}
-          </div>
-        )}
-      </Link>
+    const shortContent = isShortPost(post.content);
+    const cardClassName = `post-card ${options.className || ''}`.trim();
+    const cardContent = (
+      <>
+        <div className="post-card-meta">
+          {shortContent ? (
+            <Link to={`/blog/${post.slug}`} className="post-card-title-link">
+              <h2 className="post-card-title">
+                {highlightRanges(post.title, titleRanges, `${prefix}-title-${post.slug}`)}
+              </h2>
+            </Link>
+          ) : (
+            <h2 className="post-card-title">
+              {highlightRanges(post.title, titleRanges, `${prefix}-title-${post.slug}`)}
+            </h2>
+          )}
+          {post.date && (
+            <div className="post-card-date">
+              {new Date(post.date).toLocaleDateString('zh-CN', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+              })}
+            </div>
+          )}
+          {post.tags && post.tags.length > 0 && (
+            <div className="post-card-tags">
+              {post.tags.map(tag => <span key={tag} className="post-tag">{tag}</span>)}
+            </div>
+          )}
+        </div>
+        <div className={`post-card-body ${shortContent ? 'post-card-body--markdown' : ''}`}>
+          {shortContent ? (
+            <MarkdownRenderer content={post.content} />
+          ) : snippet && (
+            <p className="post-card-snippet">
+              {snippet.prefix ? '…' : ''}
+              {highlightRanges(snippet.text, snippet.ranges, `${prefix}-snippet-${post.slug}`)}
+              {snippet.suffix ? '…' : ''}
+            </p>
+          )}
+        </div>
+      </>
     );
+
+    if (shortContent) {
+      return <article key={post.slug} className={cardClassName}>{cardContent}</article>;
+    }
+
+    return <Link to={`/blog/${post.slug}`} key={post.slug} className={cardClassName}>{cardContent}</Link>;
   };
 
   const sidebarContent = query ? (

@@ -36,27 +36,28 @@ async function readState() {
 }
 
 async function tagsFor(content) {
-  const models = ['Qwen/Qwen3.8-27B', 'Qwen/Qwen3.6-27B'];
   const prompt = `Choose 2 concise, specific topic tags for this note. Use 3 only when genuinely necessary. Avoid generic or promotional tags such as Note, Misc, Knowledge, AI, Technology, Tips, or Blog. Return ONLY a JSON array of 2 or 3 short English tags, with no markdown or explanation.\n\n${content.slice(0, 12000)}`;
-  for (let i = 0; i < models.length; i += 1) {
-    try {
-      const response = await fetch('https://api.inference.wandb.ai/v1/chat/completions', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${process.env.WANDB_API_KEY}`, 'Content-Type': 'application/json' },
-        signal: AbortSignal.timeout(30_000),
-        body: JSON.stringify({ model: models[i], reasoning_effort: 'none', temperature: 0.2, messages: [{ role: 'user', content: prompt }] }),
-      });
-      if (!response.ok) throw new Error(`Groq ${response.status}`);
-      const text = (await response.json()).choices?.[0]?.message?.content?.trim();
-      const parsed = JSON.parse(text);
-      if (!Array.isArray(parsed) || parsed.length < 2 || parsed.length > 3 || parsed.some((tag) => typeof tag !== 'string' || !tag.trim())) throw new Error('Invalid tags');
-      return [...new Set(parsed.map((tag) => tag.trim()))].slice(0, 3);
-    } catch (error) {
-      console.warn(`Tag generation failed with ${models[i]}: ${error.message}`);
-      if (i === 0) await new Promise((resolve) => setTimeout(resolve, 60_000));
-    }
+  try {
+    const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`, 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(30_000),
+      body: JSON.stringify({
+        model: 'openai/gpt-6-luna',
+        reasoning: { effort: 'none' },
+        temperature: 0.2,
+        messages: [{ role: 'user', content: prompt }],
+      }),
+    });
+    if (!response.ok) throw new Error(`OpenRouter ${response.status}`);
+    const text = (await response.json()).choices?.[0]?.message?.content?.trim();
+    const parsed = JSON.parse(text);
+    if (!Array.isArray(parsed) || parsed.length < 2 || parsed.length > 3 || parsed.some((tag) => typeof tag !== 'string' || !tag.trim())) throw new Error('Invalid tags');
+    return [...new Set(parsed.map((tag) => tag.trim()))].slice(0, 3);
+  } catch (error) {
+    console.warn(`Tag generation failed: ${error.message}`);
+    return null;
   }
-  return null;
 }
 
 function yamlQuote(value) {
@@ -64,7 +65,7 @@ function yamlQuote(value) {
 }
 
 async function main() {
-  if (!process.env.WANDB_API_KEY) throw new Error('WANDB_API_KEY is not configured');
+  if (!process.env.OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY is not configured');
   await mkdir(postsDir, { recursive: true });
   const state = await readState();
   const seen = new Set(state.seen || []);

@@ -1,8 +1,6 @@
 name: Sync Gists
 
 on:
-  schedule:
-    - cron: '0 0 * * 0'
   workflow_dispatch:
 
 permissions:
@@ -22,7 +20,7 @@ jobs:
         run: npm ci
       - name: Sync public Gists
         env:
-          WANDB_API_KEY: ${{ secrets.WANDB_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GIST_OWNER: gugugaaa
         run: node scripts/sync-gists.mjs
       - name: Render D2 diagrams
